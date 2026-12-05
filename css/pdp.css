@@ -5688,3 +5688,5 @@ html body.pdp-page section.pdp-pairings .pdp-related__title{margin-bottom:12px !
 }
 /* the band sits flush on the footer; the footer's brand column now holds only the contact details */
 html body .site-footer .footer-brand .footer-contact{margin-top:0 !important;}
+/* product block ends on the same section rhythm as everything below it */
+html body.pdp-page main.pdp{padding-bottom:var(--gk-sec) !important;}
