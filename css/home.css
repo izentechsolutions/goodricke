@@ -6374,3 +6374,19 @@ html body .goodricke-products-section .gk-product-row > .gk-product-card.gk-tab-
    reach at least 4.5:1 contrast. Same brand colours, slightly stronger tints. ---- */
 html body .range .range-price .old-price,html body .range .range-price .old-price .gk-money{color:rgba(255,255,244,.85) !important;opacity:1 !important;}
 html body .site-footer .footer-bottom .footer-disclaimer{color:rgba(255,255,244,.8) !important;}
+
+/* =====================================================================
+   PRODUCT PAGE REFINEMENT (design review after round 2)
+   The round 2 build stacked eight separately boxed blocks beside the photo, left a tall empty
+   column under the photo and repeated prices and savings in brown. Same blocks, same order;
+   calmer presentation, closer to the client's DAVIDsTEA reference: one quiet line per choice.
+   ===================================================================== */
+/* photo column stays in view while the details scroll; thumbnails instead of dots */
+/* wishlist heart sits on the photo, not alone under it */
+/* one divider above the tabs, not two */
+/* labels: sentence case, quieter (uppercase small labels everywhere made the column feel like a form) */
+/* format: compact chips, savings shown once (in the price line), not under every chip */
+/* purchase option: two plain radio lines, no cards, no repeated prices */
+/* buy more, save more: one line of small text chips */
+/* pincode: an inline field, not another card */
+/* savings line in the brand green, brown kept for the one badge */

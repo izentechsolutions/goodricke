@@ -10728,3 +10728,58 @@ html body.pdp-page .pdp-fbt2__name small,
 html body.pdp-page .rv__card-who span,html body.pdp-page .rv__mini header div span,
 html body.pdp-page .pdp-fbt2__price s,html body.pdp-page .pdp-fbt2__price s .gk-money,
 html body.pdp-page #pdpFbtMrp,html body.pdp-page #pdpFbtMrp .gk-money{color:rgba(4,44,5,.72) !important;}
+
+/* =====================================================================
+   PRODUCT PAGE REFINEMENT (design review after round 2)
+   The round 2 build stacked eight separately boxed blocks beside the photo, left a tall empty
+   column under the photo and repeated prices and savings in brown. Same blocks, same order;
+   calmer presentation, closer to the client's DAVIDsTEA reference: one quiet line per choice.
+   ===================================================================== */
+/* photo column stays in view while the details scroll; thumbnails instead of dots */
+@media (min-width:992px){
+  html body.pdp-page .pdp__grid > .pdp-gallery{position:sticky !important;top:96px;align-self:flex-start;}
+}
+html body.pdp-page .pdp-gallery{position:relative;}
+html body.pdp-page .pdp-gallery__dots{display:flex !important;justify-content:flex-start !important;gap:10px !important;margin-top:14px !important;}
+html body.pdp-page .pdp-gallery__dot{width:72px !important;height:72px !important;padding:6px !important;border-radius:14px !important;border:1px solid var(--gk-line) !important;background:var(--gk-tint) !important;overflow:hidden;cursor:pointer;transition:border-color .2s ease;}
+html body.pdp-page .pdp-gallery__dot[aria-current="true"]{width:72px !important;border:1.5px solid var(--gk-green) !important;background:var(--gk-tint) !important;transform:none !important;}
+html body.pdp-page .pdp-gallery__dot img{width:100%;height:100%;object-fit:contain;display:block;}
+html body.pdp-page .pdp-gallery__dot::before{display:none;}
+@media (max-width:767px){html body.pdp-page .pdp-gallery__dot{width:56px !important;height:56px !important;}html body.pdp-page .pdp-gallery__dot[aria-current="true"]{width:56px !important;}}
+/* wishlist heart sits on the photo, not alone under it */
+html body.pdp-page .pdp-gallery__meta{position:absolute;top:16px;right:calc(var(--bs-gutter-x,1.5rem) * .5 + 16px);z-index:4;margin:0 !important;}
+html body.pdp-page .pdp-gallery__meta .pdp-wish{width:40px;height:40px;border-radius:50%;background:#fff !important;border:1px solid var(--gk-line) !important;display:grid;place-items:center;}
+html body.pdp-page .pdp-badge{z-index:4;}
+/* one divider above the tabs, not two */
+html body.pdp-page .pdp-info .pdp-buyrow{border-bottom:0 !important;padding-bottom:0 !important;}
+html body.pdp-page .pdp-itabs{margin-top:4px;}
+html body.pdp-page .pdp-tabs__panel{min-height:96px;}
+/* labels: sentence case, quieter (uppercase small labels everywhere made the column feel like a form) */
+html body.pdp-page .pdp-info .pdp-weight__label{text-transform:none !important;font-size:14px !important;color:var(--gk-dark) !important;margin-bottom:10px !important;}
+/* format: compact chips, savings shown once (in the price line), not under every chip */
+html body.pdp-page .pdp-format .pdp-weight__save{display:none !important;}
+html body.pdp-page .pdp-format .pdp-weight__row{grid-template-columns:repeat(auto-fit,minmax(110px,1fr)) !important;gap:8px !important;}
+html body.pdp-page .pdp-format .pdp-weight__opt{min-height:48px !important;flex-direction:row !important;gap:6px !important;border-radius:999px !important;padding:0 14px !important;}
+html body.pdp-page .pdp-format .pdp-weight__opt span::before{content:"\00b7\00a0";}
+/* purchase option: two plain radio lines, no cards, no repeated prices */
+html body.pdp-page .pdp-plan{gap:0 !important;margin-top:24px !important;}
+html body.pdp-page .pdp-plan__opt{padding:8px 0 !important;border:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important;grid-template-columns:auto 1fr !important;}
+html body.pdp-page .pdp-plan__opt.is-on{background:none !important;box-shadow:none !important;}
+html body.pdp-page .pdp-plan__price{display:none !important;}
+html body.pdp-page .pdp-plan__name small{display:inline !important;margin:0 0 0 6px !important;}
+html body.pdp-page .pdp-plan__name small::before{content:"\00b7\00a0";}
+html body.pdp-page .pdp-plan__every{grid-column:2 / -1;}
+/* buy more, save more: one line of small text chips */
+html body.pdp-page .pdp-offer{margin-top:20px !important;}
+html body.pdp-page .pdp-offer__row{display:flex !important;flex-wrap:wrap;gap:8px !important;}
+html body.pdp-page .pdp-offer__tier{flex-direction:row !important;gap:6px !important;padding:7px 14px !important;border:1px solid var(--gk-line) !important;border-radius:999px !important;font-size:13px !important;}
+html body.pdp-page .pdp-offer__tier span{font-size:13px !important;color:var(--gk-muted) !important;}
+html body.pdp-page .pdp-offer__tier span::before{content:"\00b7\00a0";}
+html body.pdp-page .pdp-offer__tier.is-on{border-color:var(--gk-green) !important;background:var(--gk-tint) !important;}
+html body.pdp-page .pdp-offer__tier.is-on span{color:var(--gk-green) !important;}
+html body.pdp-page .pdp-offer__msg{font-size:13px !important;margin-top:6px !important;}
+/* pincode: an inline field, not another card */
+html body.pdp-page .pdp-info .pdp-pin{border:0 !important;background:none !important;padding:0 !important;box-shadow:none !important;}
+html body.pdp-page .pdp-info .pdp-pin__label{font-size:14px !important;margin-bottom:8px !important;}
+/* savings line in the brand green, brown kept for the one badge */
+html body.pdp-page .pdp-info .pdp-save{color:var(--gk-green) !important;}
