@@ -139,7 +139,7 @@ try { (function(){
       if(a) a.textContent=inr(once,0); if(b) b.textContent=inr(Math.round(once*(100-subPct)/100),0);
       planBox.querySelectorAll('.pdp-plan__opt').forEach(function(l){l.classList.toggle('is-on',l.querySelector('input').checked);});
     }
-    document.dispatchEvent(new CustomEvent('gk-pdp-change',{detail:{size:o?o.dataset.size:'',price:n,mrp:o?num(o.dataset.mrp):n,sub:isSub()}}));
+    document.dispatchEvent(new CustomEvent('gk-pdp-change',{detail:{size:o?o.dataset.size:'',kind:o?o.dataset.kind:'',price:n,mrp:o?num(o.dataset.mrp):n,sub:isSub()}}));
   }
   if(planBox) planBox.addEventListener('change',function(e){if(e.target.name==='pdpPlan') showPrice();});
   showPrice();
@@ -155,7 +155,7 @@ try { (function(){
   opts.forEach(function(o){o.addEventListener('click',function(){pick(o);});});
   /* country changed: new currency for the price, savings and size labels */
   document.addEventListener('gk-market-change',function(){labels();showPrice();});
-  /* another product of the group was opened (group module below): sizes were refilled, select the first */
+  /* another product of the group was opened (group module below): formats were refilled, select the first */
   document.addEventListener('gk-pdp-product',function(){
     labels();
     var first=[].filter.call(opts,function(o){return !o.closest('.pdp-weight__item').hidden;})[0];
@@ -564,8 +564,8 @@ try { (function(){
 // ==== Frequently bought together (under Add to bag) ====
 /* Client feedback v02: sits right under "Add to bag" and follows the shopper's choices:
    - "This item" shows the selected size, price and purchase option;
-   - the suggestions change with the size (data-show = sizes that row is shown for:
-     small packs suggest small packs, 500g/1kg suggest bulk packs);
+   - the suggestions change with the format (data-show = formats that row is shown for:
+     tea bags suggest tea bags, loose leaf suggests loose packs);
    - the total updates as boxes are ticked. On Shopify, use the product recommendations API. */
 try { (function(){
   var root=document.getElementById('pdp-fbt');
@@ -601,14 +601,14 @@ try { (function(){
     q('data-fbt-size').textContent=(d.size||'')+(d.sub?' · Subscribe & save':'');
     q('data-fbt-price').textContent=fmt(cv(d.price)); q('data-fbt-mrp').textContent=cv(d.mrp)>cv(d.price)?fmt(cv(d.mrp)):'';
     /* never suggest the product being viewed (any size of it) */
-    rows.forEach(function(r){var nm=r.querySelector('input').dataset.name||'';r.hidden=r.dataset.show.split(',').indexOf(d.size)<0||nm.indexOf(title)===0;});
+    rows.forEach(function(r){var nm=r.querySelector('input').dataset.name||'';r.hidden=r.dataset.show.split(',').indexOf(d.kind||d.size)<0||nm.indexOf(title)===0;});
     update();
   }
   rows.forEach(function(r){r.querySelector('input').addEventListener('change',update);});
   document.addEventListener('gk-pdp-change',function(e){follow(e.detail);});
   document.addEventListener('gk-market-change',update);
   var o=document.querySelector('.pdp-weight__opt.is-active'),p=document.querySelector('.pdp-price');
-  if(o&&p) follow({size:o.dataset.size,price:(M?M.inrOf(p):parseFloat(p.textContent.replace(/[^\d.]/g,'')))||+self.dataset.price,mrp:parseFloat((o.dataset.mrp||'').replace(/[^\d.]/g,''))||+self.dataset.mrp,sub:false});
+  if(o&&p) follow({size:o.dataset.size,kind:o.dataset.kind,price:(M?M.inrOf(p):parseFloat(p.textContent.replace(/[^\d.]/g,'')))||+self.dataset.price,mrp:parseFloat((o.dataset.mrp||'').replace(/[^\d.]/g,''))||+self.dataset.mrp,sub:false});
   add.addEventListener('click',function(){
     var sel=on();
     document.dispatchEvent(new CustomEvent('gk-cart-add',{detail:{items:sel.map(function(c){
@@ -710,7 +710,7 @@ try { (function(){
 
 // ==== Group products ====
 /* "Explore the range" on the product page: the other teas of this product's group.
-   Clicking one swaps the whole page in place (photos, name, rating, caffeine, price, sizes,
+   Clicking one swaps the whole page in place (photos, name, rating, caffeine, price, formats,
    description, details, brewing, Frequently Bought Together, buy bar) and updates the
    address (?product=...), so the link can be shared and Back returns to the previous tea.
    Each tile is a real link, so it also works without JavaScript.
@@ -729,7 +729,9 @@ try { (function(){
       sub:'Assorted Darjeeling, Assam &amp; Dooars teas &ndash; 40 tea bags', crumb:['Tea Boxes &amp; Gifts','All Boxes'],
       rating:4.9, reviews:20, caffeine:3, mg:'~40&ndash;60 mg / cup',
       images:[[g+'product-09.webp','Goodricke Estate Gift Set'],[g+'product-04.webp','Gift set open, showing tea bags'],[g+'product-03.webp','Gift set details'],[g+'product-01.webp','Gift set packaging']],
-      sizes:[['100g',1499,1799],['250g',3373,4498],['500g',6746,8995],['1kg',10493,17990]],
+      formats:[['bags','Tea Bags','25 pcs',1499,1799,g+'product-09.webp'],['bags','Tea Bags','50 pcs',2799,3598,g+'product-09.webp'],['loose','Loose','100 g',1299,1599,g+'review-photo-1.webp']],
+      cup:['Bright amber','Floral and malty','Floral Darjeeling, malty Assam and brisk Dooars','Clean and lingering'], sweet:2,
+      ingr:'Black tea (Darjeeling, Assam and Dooars)', prep:['95&deg;C, just off the boil','1 tea bag or 2.5 g per cup','3 to 5 minutes','With or without'],
       desc:'A varied assortment of estate-fresh teas from our own gardens: single-estate Darjeeling, robust Assam and bright Dooars teas, packed for gifting.',
       long:'The <a href="#">Goodricke</a> Estate Gift Set brings together estate-fresh teas from our own gardens in Darjeeling, Assam and the Dooars, packed in a box made for gifting. Each tea bag is sealed to keep its flavour and aroma fresh. It is a simple way to share our teas with family, friends and colleagues.',
       flavour:'Floral Darjeeling, malty Assam and brisk Dooars, in one box',
@@ -740,7 +742,9 @@ try { (function(){
       sub:'Second flush Darjeeling from Castleton estate &ndash; loose leaf tin', crumb:['Darjeeling Tea','Loose Leaf'],
       rating:4.8, reviews:32, caffeine:2, mg:'~30&ndash;40 mg / cup',
       images:[[g+'range-product-4.webp','Castleton Premium Muscatel tin'],[g+'darjeeling.webp','Tea leaves in a Darjeeling garden'],[g+'hero-tea-cup.webp','A cup of Darjeeling tea'],[g+'region-section-bg.webp','Darjeeling tea gardens']],
-      sizes:[['100g',788,875],['250g',1899,2199],['500g',3599,4375]],
+      formats:[['loose','Loose','100 g',788,875,g+'range-product-4.webp'],['loose','Loose','250 g',1899,2199,g+'range-product-4.webp'],['bags','Tea Bags','25 pcs',699,799,g+'darjeeling.webp']],
+      cup:['Bright, golden copper','Muscatel grape','Ripe fruit, smooth and rounded','Long and sweet'], sweet:3,
+      ingr:'Second flush Darjeeling black tea, Castleton estate', prep:['90&deg;C, just off the boil','2.5 g or 1 tea bag per cup','3 to 4 minutes','Best without'],
       desc:'A second flush Darjeeling from the Castleton estate, known for its muscatel character: bright, fruity and smooth.',
       long:'Castleton Premium Muscatel is plucked in the second flush, when the Darjeeling bushes give the full, grape-like muscatel note the estate is known for. The whole leaves are gently rolled and packed in a tin to keep them fresh. Best enjoyed without milk.',
       flavour:'Muscatel grape, ripe fruit and a smooth, lingering finish',
@@ -751,7 +755,9 @@ try { (function(){
       sub:'Roasted Darjeeling, golden orange pekoe &ndash; jar', crumb:['Darjeeling Tea','Loose Leaf'],
       rating:4.7, reviews:45, caffeine:3, mg:'~40&ndash;60 mg / cup',
       images:[[g+'shop-roasted-darjeeling.webp','Goodricke Roasted Darjeeling Tea jar'],[g+'range-product-1.webp','Roasted Darjeeling Tea jar, side view'],[g+'darjeeling.webp','Tea leaves in a Darjeeling garden'],[g+'hero-tea-cup.webp','A cup of roasted Darjeeling tea']],
-      sizes:[['250g',285,335],['500g',549,670]],
+      formats:[['loose','Loose','250 g',285,335,g+'shop-roasted-darjeeling.webp'],['loose','Loose','500 g',549,670,g+'range-product-1.webp']],
+      cup:['Deep amber','Toasty and warm','Rounded, with a floral lift','Smooth'], sweet:2,
+      ingr:'Roasted Darjeeling black tea', prep:['95&deg;C, just off the boil','2.5 g per cup','3 to 5 minutes','With or without'],
       desc:'Darjeeling leaves given a gentle roast for a warm, toasty cup with the garden’s floral notes, in a resealable jar.',
       long:'Goodricke Roasted Darjeeling takes golden orange pekoe leaves from our Darjeeling gardens and gives them a slow, gentle roast. The result is a rounder, toasty cup that keeps the floral lift of Darjeeling. The jar reseals to keep every spoonful fresh.',
       flavour:'Toasty, warm and rounded, with a floral finish',
@@ -762,7 +768,9 @@ try { (function(){
       sub:'Single estate Darjeeling, whole leaf &ndash; carton', crumb:['Darjeeling Tea','Loose Leaf'],
       rating:4.8, reviews:18, caffeine:2, mg:'~30&ndash;40 mg / cup',
       images:[[g+'shop-thurbo-whole-leaf.webp','Goodricke Thurbo Darjeeling Whole Leaf carton'],[g+'khaass-pack-3.webp','Thurbo Whole Leaf carton in the garden'],[g+'darjeeling.webp','Tea leaves in a Darjeeling garden'],[g+'hero-tea-cup.webp','A cup of Darjeeling tea']],
-      sizes:[['100g',502,602],['250g',1149,1399],['500g',2199,2699]],
+      formats:[['loose','Loose','100 g',502,602,g+'shop-thurbo-whole-leaf.webp'],['loose','Loose','250 g',1149,1399,g+'shop-thurbo-whole-leaf.webp'],['bags','Tea Bags','25 pcs',449,549,g+'khaass-pack-3.webp']],
+      cup:['Light golden','Floral','Light, floral and aromatic','Clean'], sweet:3,
+      ingr:'Darjeeling black tea, Thurbo estate', prep:['90&deg;C, just off the boil','2.5 g or 1 tea bag per cup','3 to 4 minutes','Best without'],
       desc:'Whole Darjeeling leaves from the Thurbo estate for a light, floral and aromatic cup.',
       long:'Thurbo sits high in the Mirik valley of Darjeeling. Its whole leaves are hand plucked and carefully withered to give a light, floral and aromatic cup with a clean finish. Packed in a carton that keeps out light and moisture.',
       flavour:'Light, floral and aromatic, with a clean finish',
@@ -773,7 +781,9 @@ try { (function(){
       sub:'Strong, malty Assam CTC &ndash; pouch', crumb:['Assam Tea','CTC'],
       rating:4.6, reviews:64, caffeine:3, mg:'~50&ndash;70 mg / cup',
       images:[[g+'range-product-3.webp','Khaass Exclusive Assam Tea pouch'],[g+'product-01.webp','Khaass Exclusive Assam Tea, large pouch'],[g+'product-07.webp','Khaass Exclusive Assam Tea carton'],[g+'assam.webp','Assam tea gardens']],
-      sizes:[['250g',149,189],['500g',279,360],['1kg',533,710]],
+      formats:[['bags','Tea Bags','25 pcs',99,125,g+'product-07.webp'],['loose','Loose','250 g',149,189,g+'range-product-3.webp'],['loose','Loose','1 kg',533,710,g+'product-01.webp']],
+      cup:['Deep red-brown','Malty','Strong, malty and full-bodied','Brisk'], sweet:1,
+      ingr:'Assam CTC black tea', prep:['100&deg;C, rolling boil','1 tea bag or 2.5 g per cup','4 to 5 minutes, or simmer with milk','With milk'],
       desc:'A strong, malty Assam CTC for a rich everyday cup that stands up to milk and sugar.',
       long:'Khaass Exclusive brings together CTC teas from the Brahmaputra valley in Assam for a strong, malty and full-bodied cup. It brews quickly to a deep colour and is made for milk tea and chai.',
       flavour:'Strong, malty and full-bodied',
@@ -795,7 +805,7 @@ try { (function(){
     return '<a class="pdp-group__item" data-product="' + p.id + '" data-gk-product="' + esc(p.name) + '" href="pdp.html?product=' + p.id + '">' +
       '<span class="pdp-group__img"><img alt="" loading="lazy" src="' + p.images[0][0] + '"/></span>' +
       '<span class="pdp-group__name">' + p.short + '</span>' +
-      '<span class="pdp-group__price">from ' + money(p.sizes[0][1]) + '</span></a>';
+      '<span class="pdp-group__price">from ' + money(Math.min.apply(null, p.formats.map(function(f){ return f[3]; }))) + '</span></a>';
   }).join('');
   if (M) M.refresh();
 
@@ -825,7 +835,7 @@ try { (function(){
     $('.pdp-info__sub').innerHTML = p.sub;
     var stars = $('.pdp-rating .rv__stars');
     if (stars){ stars.style.setProperty('--rating', p.rating); stars.setAttribute('aria-label', 'Rated ' + p.rating + ' out of 5'); }
-    var rt = $('.pdp-rating__text'); if (rt) rt.textContent = p.rating + ' · Read ' + p.reviews + ' reviews';
+    var rt = $('.pdp-rating__text'); if (rt) rt.textContent = p.rating + ' · ' + p.reviews + ' reviews';
     var caf = $('.pdp-caffeine');
     if (caf){
       caf.dataset.level = p.caffeine;
@@ -833,28 +843,29 @@ try { (function(){
       caf.querySelectorAll('.pdp-caffeine__steps i').forEach(function(s, i){ s.classList.toggle('is-on', i === p.caffeine - 1); });
       var note = caf.querySelector('.pdp-caffeine__note'); if (note) note.innerHTML = p.mg;
     }
-    /* sizes: refill the size buttons (prices kept in INR, shown in the shopper's currency) */
+    /* formats (client round 2, slide 10): "Tea Bags – 25 pcs", "Loose – 100 g"... Each button carries its
+       price/MRP (INR, shown in the shopper's currency) and its own pack photo (data-img), which the gallery
+       shows when the format is picked. On Shopify these are the product's variants and variant images. */
     root.querySelectorAll('.pdp-weight__item').forEach(function(item, i){
-      var sz = p.sizes[i], btn = item.querySelector('.pdp-weight__opt');
-      item.hidden = !sz;
-      if (!sz) return;
-      btn.dataset.size = sz[0]; btn.dataset.price = inrText(sz[1]); btn.dataset.mrp = inrText(sz[2]);
-      btn.querySelector('strong').textContent = sz[0];
+      var f = p.formats[i], btn = item.querySelector('.pdp-weight__opt');
+      item.hidden = !f;
+      if (!f) return;
+      btn.dataset.kind = f[0]; btn.dataset.size = f[1] + ' \u2013 ' + f[2];
+      btn.dataset.price = inrText(f[3]); btn.dataset.mrp = inrText(f[4]); btn.dataset.img = f[5];
+      btn.querySelector('strong').textContent = f[1]; btn.querySelector('span').textContent = f[2];
     });
-    /* description, details, brewing */
+    /* About the tea / Taste / Ingredients tabs, then Preparation further down */
     var d = $('.pdp-desc'); if (d) d.textContent = p.desc;
-    var bodies = root.querySelectorAll('.pdp-more__body');
-    if (bodies[0]){
-      var ps = bodies[0].querySelectorAll(':scope > p');
-      if (ps[0]) ps[0].innerHTML = p.long;
-      if (ps[1]) ps[1].innerHTML = '<strong>Flavour:</strong> ' + p.flavour;
-      bodies[0].querySelectorAll('.pdp-facts dd').forEach(function(dd, i){ if (p.facts[i] != null) dd.innerHTML = p.facts[i]; });
-    }
-    if (bodies[1]) bodies[1].querySelectorAll('.pdp-about__item').forEach(function(li, i){
-      var h = li.querySelector('h3'), v = li.querySelector('p'); if (h) h.textContent = ABOUT[i]; if (v && p.about[i] != null) v.innerHTML = p.about[i];
-    });
-    var step2 = root.querySelectorAll('.pdp-brew__step p')[1]; if (step2) step2.textContent = p.brew;
-    var revLink = root.querySelector('.pdp-more__links a[href="#rv"]'); if (revLink) revLink.textContent = 'Reviews (' + p.reviews + ')';
+    var lg = $('.pdp-long'); if (lg) lg.innerHTML = p.long;
+    root.querySelectorAll('[data-fact]').forEach(function(dd){ var v = p.about[+dd.dataset.fact]; if (v != null) dd.innerHTML = v; });
+    root.querySelectorAll('[data-cup]').forEach(function(dd){ var v = p.cup[+dd.dataset.cup]; if (v != null) dd.innerHTML = v; });
+    var meter = $('.pdp-meter');
+    if (meter){ meter.dataset.level = p.sweet; meter.setAttribute('aria-label', 'Natural sweetness: ' + p.sweet + ' out of 5');
+      meter.querySelectorAll('.pdp-meter__dots i').forEach(function(dot, i){ dot.classList.toggle('is-on', i < p.sweet); }); }
+    var ig = $('[data-ingr]'); if (ig) ig.innerHTML = p.ingr;
+    ['temp','amount','time','milk'].forEach(function(k, i){ var el = document.querySelector('[data-prep="' + k + '"]'); if (el) el.innerHTML = p.prep[i]; });
+    var step2 = document.querySelectorAll('.pdp-brew__step p')[1]; if (step2) step2.textContent = p.brew;
+    var faq1 = document.querySelector('#faq .pdp-faq__item summary'); if (faq1) faq1.textContent = 'How do I brew the ' + esc(p.short) + '?';
     /* "This item" in Frequently Bought Together, buy bar */
     var self = root.querySelector('.pdp-fbt2__row--this');
     if (self){
@@ -911,3 +922,27 @@ try { (function(){
   if (start && byId[start] && byId[start] !== current) fill(byId[start]);
   else { mark(current); availability(); }
 })(); } catch (e) { console.error("Group products", e); }
+
+// ==== Buy more, save more ====
+/* Client feedback round 2 (slide 10): quantity offers between the format and "Add to bag".
+   Picking a tier sets the quantity; changing the quantity highlights the tier that applies.
+   Demo tiers (data-tier-qty / data-tier-off) are placeholders; on Shopify use automatic
+   quantity discounts (or a volume-pricing app), which the bag and checkout then apply. */
+try { (function(){
+  var box = document.querySelector('.pdp-offer'), qty = document.querySelector('.pdp-qty input');
+  if (!box || !qty) return;
+  var tiers = [].slice.call(box.querySelectorAll('.pdp-offer__tier')), msg = box.querySelector('.pdp-offer__msg');
+  function sync(){
+    var q = parseInt(qty.value, 10) || 1, on = null;
+    tiers.forEach(function(t){ if (q >= +t.dataset.tierQty) on = t; });
+    tiers.forEach(function(t){ t.classList.toggle('is-on', t === on); t.setAttribute('aria-pressed', String(t === on)); });
+    var next = tiers.filter(function(t){ return +t.dataset.tierQty > q; })[0];
+    msg.textContent = on ? 'Extra ' + on.dataset.tierOff + '% off applied in your bag.'
+      : next ? 'Add ' + (+next.dataset.tierQty - q) + ' more to save ' + next.dataset.tierOff + '%.' : '';
+  }
+  tiers.forEach(function(t){ t.addEventListener('click', function(){ qty.value = t.dataset.tierQty; sync(); }); });
+  document.querySelectorAll('.pdp-qty button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(sync, 0); }); });
+  qty.addEventListener('change', sync); qty.addEventListener('input', sync);
+  document.addEventListener('gk-pdp-product', function(){ setTimeout(sync, 0); });
+  sync();
+})(); } catch (e) { console.error("Buy more, save more", e); }
