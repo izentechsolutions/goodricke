@@ -5080,3 +5080,7 @@ html body section.product-listing .product-grid > .product-item.gk-filter-hide{d
 .gk-cc-suggest__x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
 @media (max-width:599px){ .gk-cc-suggest{left:12px;right:12px;bottom:12px;width:auto;} }
 @media (prefers-reduced-motion:reduce){ .gk-cc-panel,.gk-cc-backdrop,.gk-cc-toast,.gk-cc-suggest,.gk-cc__chev{transition:none;} }
+
+/* ---- Home "Teas from our own estates" row: keep card width when a country hides products ----
+   Outside India the India-only teas are hidden (.gk-not-sold), and auto-fit stretched the
+   remaining cards to fill the row. Cap each card at its normal width and center the row. */
