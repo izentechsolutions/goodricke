@@ -6297,3 +6297,27 @@ html body h2:not(.pdp-group__title):not(.pdp-fbt2__title){text-transform:none !i
 
 /* Brand book p.61-65: Arpona Light for titles only, no italics or other effects; Inter Regular
    (upright) for everything else, buttons included. */
+
+/* ==== SPACING AND RHYTHM (site-wide review, Dec 2026) ====
+   Brand book p.61: Arpona headings at 120% leading. One size for section titles on every
+   page, one heading-to-subtitle gap, and one section padding scale on the PDP. */
+html body section:is(.range,.shop,.region,.team,.gk-certs,.voices,.insta-section) h2{font-size:30px !important;line-height:1.2 !important;}
+@media (max-width:767px){
+  html body section:is(.range,.shop,.region,.team,.gk-certs,.voices,.insta-section) h2{font-size:26px !important;}
+}
+html body h1,html body .gk-bag-title,html body .site-footer h2{line-height:1.2 !important;}
+
+/* Section title to its subtitle: 12px everywhere */
+html body section:is(.range,.team,.gk-certs,.voices,.insta-section) h2{margin-bottom:12px !important;}
+html body :is(.team-sub,.voices-sub,.gk-certs__head p,.insta-handle){margin-top:0 !important;}
+html body section.range h2 + p{margin-top:0 !important;}
+
+/* PDP lower sections on one scale: 72px desktop, 48px mobile */
+
+/* Home bestsellers: centre the row when fewer cards show (India-only teas hidden abroad);
+   "safe" keeps a scrolling row left-aligned when it overflows. */
+@media (min-width:1025px){
+  html body .shop-row.gk-product-row{justify-content:safe center;}
+}
+/* Same section-title scale where older page rules are more specific */
+html body:not(.plp-page):not(.pdp-page) section.range .range-head h2{margin-bottom:12px !important;}
