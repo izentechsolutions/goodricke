@@ -10715,3 +10715,16 @@ html body.pdp-page section.pdp-pairings .pdp-related__title{margin-bottom:12px !
 html body .site-footer .footer-brand .footer-contact{margin-top:0 !important;}
 /* product block ends on the same section rhythm as everything below it */
 html body.pdp-page main.pdp{padding-bottom:var(--gk-sec) !important;}
+
+/* ---- Home bestsellers: Best Seller / New Arrivals / Featured now filter the row (js/home.js) ---- */
+html body .goodricke-products-section .gk-product-row > .gk-product-card.gk-tab-hide{display:none !important;}
+
+/* ---- Accessibility pass (WCAG 2.1 AA, axe-core): small muted text and struck-through prices
+   reach at least 4.5:1 contrast. Same brand colours, slightly stronger tints. ---- */
+html body .range .range-price .old-price,html body .range .range-price .old-price .gk-money{color:rgba(255,255,244,.85) !important;opacity:1 !important;}
+html body .site-footer .footer-bottom .footer-disclaimer{color:rgba(255,255,244,.8) !important;}
+html body.pdp-page .pdp-plan__name small,
+html body.pdp-page .pdp-fbt2__name small,
+html body.pdp-page .rv__card-who span,html body.pdp-page .rv__mini header div span,
+html body.pdp-page .pdp-fbt2__price s,html body.pdp-page .pdp-fbt2__price s .gk-money,
+html body.pdp-page #pdpFbtMrp,html body.pdp-page #pdpFbtMrp .gk-money{color:rgba(4,44,5,.72) !important;}

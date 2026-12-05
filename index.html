@@ -13,7 +13,7 @@
 <meta property="og:description" content="Goodricke — estate-fresh Darjeeling, Assam and Dooars teas from our own gardens.">
 <meta property="og:image" content="assets/images/og-image.jpg">
 <meta name="theme-color" content="#205007">
-<link rel="stylesheet" href="css/home.css?v=bdc840ff75">
+<link rel="stylesheet" href="css/home.css?v=a8af19228b">
 
 
 
@@ -291,10 +291,10 @@
     <h2 style="">Bestsellers Rooted in Nature</h2>
   </div>
 
-  <div class="shop-filters goodricke-product-filters" style="padding-top:0px;">
-    <button type="button" aria-pressed="true">Best Seller</button>
-    <button type="button" aria-pressed="false">New Arrivals</button>
-    <button type="button" aria-pressed="false">Featured</button>
+  <div class="shop-filters goodricke-product-filters" role="group" aria-label="Show products" style="padding-top:0px;">
+    <button type="button" aria-pressed="true" data-tab="bestseller">Best Seller</button>
+    <button type="button" aria-pressed="false" data-tab="new">New Arrivals</button>
+    <button type="button" aria-pressed="false" data-tab="featured">Featured</button>
   </div>
 
   <div class="shop-carousel gk-product-carousel" data-gk-slider>
@@ -303,7 +303,7 @@
     </button>
 
     <div class="shop-row gk-product-row">
-      <article class="shop-card gk-product-card gks-card">
+      <article class="shop-card gk-product-card gks-card" data-tabs="bestseller featured">
         <div class="shop-card-media gk-product-media gks-media" style="background-color:#FFFFF4;">
           <span class="sale-badge sale-badge--choice">Bestseller</span>
           <img src="./assets/images/shop-supercup-gold.webp" alt="Goodricke SuperCup Gold" width="1079" height="1458" loading="lazy">
@@ -318,7 +318,7 @@
         </div>
       </article>
 
-      <article class="shop-card gk-product-card gks-card">
+      <article class="shop-card gk-product-card gks-card" data-tabs="bestseller">
         <div class="shop-card-media gk-product-media gks-media" data-images="assets/images/shop-chai-leaf.webp,assets/images/khaass-pack-2.webp,assets/images/range-product-2.webp" style="background-color:#FFFFF4;">
           <span class="sale-badge sale-badge--choice">Bestseller</span>
           <img src="./assets/images/shop-chai-leaf.webp" alt="Goodricke Chai Leaf Tea" width="1194" height="1317" loading="lazy">
@@ -333,7 +333,7 @@
         </div>
       </article>
 
-      <article class="shop-card gk-product-card gks-card">
+      <article class="shop-card gk-product-card gks-card" data-tabs="new">
         <div class="shop-card-media gk-product-media gks-media" style="background-color:#FFFFF4;">
           <span class="sale-badge">New</span>
           <img src="./assets/images/shop-roasted-darjeeling.webp" alt="Goodricke Roasted Darjeeling Tea" width="1188" height="1324" loading="lazy">
@@ -348,7 +348,7 @@
         </div>
       </article>
 
-      <article class="shop-card gk-product-card gks-card">
+      <article class="shop-card gk-product-card gks-card" data-tabs="new featured">
         <div class="shop-card-media gk-product-media gks-media" data-images="assets/images/shop-thurbo-whole-leaf.webp,assets/images/khaass-pack-3.webp" style="background-color:#FFFFF4;">
           <span class="sale-badge">New</span>
           <img src="./assets/images/shop-thurbo-whole-leaf.webp" alt="Goodricke Thurbo Whole Leaf Darjeeling Tea" width="1292" height="1217" loading="lazy">
@@ -360,6 +360,66 @@
           <h3>Goodricke Thurbo Whole Leaf Darjeeling Tea</h3>
           <div class="size-chips gks-sizes"><span>1kg</span><span>500g</span></div>
           <div class="gks-price-row"><span class="shop-price gks-price"><span class="glc-money">&#8377; 502.00</span><span class="old-price">&#8377; 602.00</span></span><button type="button" class="gk-add-cart gks-add">ADD TO BAG <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7.5 8V6.2a4.5 4.5 0 0 1 9 0V8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.7 8h12.6l.9 11.3a1.7 1.7 0 0 1-1.7 1.8H6.5a1.7 1.7 0 0 1-1.7-1.8L5.7 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+      </article>
+
+      <article class="shop-card gk-product-card gks-card" data-tabs="bestseller featured">
+        <div class="shop-card-media gk-product-media gks-media" style="background-color:#FFFFF4;">
+          <span class="sale-badge sale-badge--choice">Bestseller</span>
+          <img src="./assets/images/range-product-3.webp" alt="Khaass Exclusive Assam Tea" width="844" height="795" loading="lazy">
+          <div class="gk-product-actions gks-actions" aria-label="Product actions">
+            <button type="button" aria-label="View Khaass Exclusive Assam Tea" class="gk-action-btn gk-view-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.7"/></svg></button>
+            <button type="button" aria-label="Add Khaass Exclusive Assam Tea to wishlist" class="gk-action-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+                      </div>
+          </div><div class="shop-card-info gk-product-info">
+          <h3>Khaass Exclusive Assam Tea</h3>
+          <div class="size-chips gks-sizes"><span>1kg</span><span>250g</span></div>
+          <div class="gks-price-row"><span class="shop-price gks-price"><span class="glc-money">&#8377; 533.00</span><span class="old-price">&#8377; 710.00</span></span><button type="button" class="gk-add-cart gks-add">ADD TO BAG <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7.5 8V6.2a4.5 4.5 0 0 1 9 0V8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.7 8h12.6l.9 11.3a1.7 1.7 0 0 1-1.7 1.8H6.5a1.7 1.7 0 0 1-1.7-1.8L5.7 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+      </article>
+
+      <article class="shop-card gk-product-card gks-card" data-tabs="bestseller">
+        <div class="shop-card-media gk-product-media gks-media" style="background-color:#FFFFF4;">
+          <span class="sale-badge sale-badge--choice">Bestseller</span>
+          <img src="./assets/images/product-02.webp" alt="English Breakfast" width="157" height="312" loading="lazy">
+          <div class="gk-product-actions gks-actions" aria-label="Product actions">
+            <button type="button" aria-label="View English Breakfast" class="gk-action-btn gk-view-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.7"/></svg></button>
+            <button type="button" aria-label="Add English Breakfast to wishlist" class="gk-action-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+                      </div>
+          </div><div class="shop-card-info gk-product-info">
+          <h3>English Breakfast</h3>
+          <div class="size-chips gks-sizes"><span>250g</span></div>
+          <div class="gks-price-row"><span class="shop-price gks-price"><span class="glc-money">&#8377; 349.00</span><span class="old-price">&#8377; 449.00</span></span><button type="button" class="gk-add-cart gks-add">ADD TO BAG <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7.5 8V6.2a4.5 4.5 0 0 1 9 0V8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.7 8h12.6l.9 11.3a1.7 1.7 0 0 1-1.7 1.8H6.5a1.7 1.7 0 0 1-1.7-1.8L5.7 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+      </article>
+
+      <article class="shop-card gk-product-card gks-card" data-tabs="new featured">
+        <div class="shop-card-media gk-product-media gks-media" style="background-color:#FFFFF4;">
+          <span class="sale-badge">New</span>
+          <img src="./assets/images/range-product-4.webp" alt="Castleton Premium Muscatel" width="844" height="1101" loading="lazy">
+          <div class="gk-product-actions gks-actions" aria-label="Product actions">
+            <button type="button" aria-label="View Castleton Premium Muscatel" class="gk-action-btn gk-view-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.7"/></svg></button>
+            <button type="button" aria-label="Add Castleton Premium Muscatel to wishlist" class="gk-action-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+                      </div>
+          </div><div class="shop-card-info gk-product-info">
+          <h3>Castleton Premium Muscatel</h3>
+          <div class="size-chips gks-sizes"><span>100g</span><span>250g</span></div>
+          <div class="gks-price-row"><span class="shop-price gks-price"><span class="glc-money">&#8377; 788.00</span><span class="old-price">&#8377; 875.00</span></span><button type="button" class="gk-add-cart gks-add">ADD TO BAG <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7.5 8V6.2a4.5 4.5 0 0 1 9 0V8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.7 8h12.6l.9 11.3a1.7 1.7 0 0 1-1.7 1.8H6.5a1.7 1.7 0 0 1-1.7-1.8L5.7 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+      </article>
+
+      <article class="shop-card gk-product-card gks-card" data-tabs="new">
+        <div class="shop-card-media gk-product-media gks-media" style="background-color:#FFFFF4;">
+          <span class="sale-badge">New</span>
+          <img src="./assets/images/product-04.webp" alt="Goodricke Cardamom Chai" width="292" height="360" loading="lazy">
+          <div class="gk-product-actions gks-actions" aria-label="Product actions">
+            <button type="button" aria-label="View Goodricke Cardamom Chai" class="gk-action-btn gk-view-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.7"/></svg></button>
+            <button type="button" aria-label="Add Goodricke Cardamom Chai to wishlist" class="gk-action-btn gks-action"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+                      </div>
+          </div><div class="shop-card-info gk-product-info">
+          <h3>Goodricke Cardamom Chai</h3>
+          <div class="size-chips gks-sizes"><span>250g</span></div>
+          <div class="gks-price-row"><span class="shop-price gks-price"><span class="glc-money">&#8377; 349.00</span><span class="old-price">&#8377; 449.00</span></span><button type="button" class="gk-add-cart gks-add">ADD TO BAG <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7.5 8V6.2a4.5 4.5 0 0 1 9 0V8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.7 8h12.6l.9 11.3a1.7 1.7 0 0 1-1.7 1.8H6.5a1.7 1.7 0 0 1-1.7-1.8L5.7 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         </div>
       </article>
     </div>
@@ -766,6 +826,6 @@
 </footer>
 </aside>
 <script src="js/common.js?v=1fda10fdce"></script>
-<script src="js/home.js?v=b9f9042ebc"></script>
+<script src="js/home.js?v=ad0df62730"></script>
 </body>
 </html>
