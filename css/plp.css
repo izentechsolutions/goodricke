@@ -1225,6 +1225,24 @@ MENU MOBILE */
   /* Actions */
 
   /* Controls */
+  .product-item.product-item--large.product-item--large-left-1 .product-image{
+    height: 423px !important;
+    width: 100% !important;
+  }
+
+  .product-item.product-item--large .product-image{
+    height: 423px !important;
+    width: 100% !important;
+  }
+
+.product-item.product-item--large.product-item--large-left-1 .product-image img{
+
+  max-height: 503px !important;
+}
+
+.product-item.product-item--large .product-image img{
+  max-height: 503px !important;
+}
 
 }
 
@@ -1299,10 +1317,16 @@ section.product-listing .product-listing-title h1, section.product-listing .prod
 ========================================================= */
 
 /* Second large product card on the LEFT */
+section.product-listing .product-grid > .product-item.product-item--large-left-1 {
+  grid-column: 1 / 3 !important; grid-row: 3 / 5 !important;
+}
 
 /* Products immediately after the second banner */
 
 /* Third large product card on the LEFT */
+section.product-listing .product-grid > .product-item.product-item--large-left-2 {
+  grid-column: 1 / 3 !important; grid-row: 6 / 8 !important;
+}
 
 /* Tablet */
 
@@ -2491,18 +2515,74 @@ body.gk-filter-lock{overflow:hidden!important}
 
 /* ==== Large product card ==== */
 /* Large cards use the exact same product-card design; only their grid footprint is larger. */
+section.product-listing .product-grid > .product-item.product-item--large,
+section.product-listing .product-grid > .product-item.product-item--large-left-1,
+section.product-listing .product-grid > .product-item.product-item--large-left-2{
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:0 !important;
+}
+
+section.product-listing .product-grid > .product-item.product-item--large .product-image,
+section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-image,
+section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-image{
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border-radius:0 !important;
+}
+
+section.product-listing .product-grid > .product-item.product-item--large .product-image img,
+section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-image img,
+section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-image img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+}
+
+section.product-listing .product-grid > .product-item.product-item--large .product-details,
+section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-details,
+section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-details{
+  flex:0 0 auto !important;
+}
+
+section.product-listing .product-grid > .product-item.product-item--large:nth-child(3){
+  grid-column:3 / 5 !important;
+  grid-row:1 / 3 !important;
+}
+
+@media (max-width:700px){
+  section.product-listing .product-grid > .product-item.product-item--large,
+  section.product-listing .product-grid > .product-item.product-item--large-left-1,
+  section.product-listing .product-grid > .product-item.product-item--large-left-2{
+    grid-column:auto !important;
+    grid-row:auto !important;
+  }
+  section.product-listing .product-grid > .product-item.product-item--large .product-image,
+  section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-image,
+  section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-image{
+    aspect-ratio:.86 / 1 !important;
+  }
+}
 
 
 /* ==== Third banner ==== */
 /* Third featured banner: keep the existing layout and place this next large tile on the RIGHT. */
 @media (min-width: 1001px) {
+  section.product-listing .product-grid > .product-item.product-item--large-left-2 {
+    grid-column: 3 / 5 !important;
+    grid-row: 6 / 8 !important;
+  }
   section.product-listing .product-grid > .product-item:nth-child(16) { grid-column: 1 !important; grid-row: 6 !important; }
   section.product-listing .product-grid > .product-item:nth-child(17) { grid-column: 2 !important; grid-row: 6 !important; }
   section.product-listing .product-grid > .product-item:nth-child(18) { grid-column: 1 !important; grid-row: 7 !important; }
   section.product-listing .product-grid > .product-item:nth-child(19) { grid-column: 2 !important; grid-row: 7 !important; }
 }
 @media (max-width: 1000px) {
-  
+  section.product-listing .product-grid > .product-item.product-item--large-left-2,
   section.product-listing .product-grid > .product-item:nth-child(16),
   section.product-listing .product-grid > .product-item:nth-child(17),
   section.product-listing .product-grid > .product-item:nth-child(18),
@@ -2576,6 +2656,11 @@ body.gk-filter-lock{overflow:hidden!important}
   }
 
   /* Large feature cards + banners span the full width */
+  html body section.product-listing .product-grid > .product-item.product-item--large:nth-child(n),
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-1:nth-child(n),
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-2:nth-child(n) {
+    grid-column: 1 / -1 !important;
+  }
 
   /* Card */
   html body section.product-listing .product-grid > .product-item {
@@ -2589,6 +2674,13 @@ body.gk-filter-lock{overflow:hidden!important}
     margin: 0 0 10px !important;
     padding: 8px !important;
     aspect-ratio: 1 / 1 !important;
+    border-radius: 10px !important;
+  }
+  html body section.product-listing .product-grid > .product-item.product-item--large .product-image,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-image,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-image {
+    flex: 0 0 auto !important;
+    aspect-ratio: 4 / 3 !important;
     border-radius: 10px !important;
   }
 
@@ -2662,6 +2754,24 @@ body.gk-filter-lock{overflow:hidden!important}
   }
 
   /* Large cards: a bit roomier since they're full width */
+  html body section.product-listing .product-grid > .product-item.product-item--large .product-details h2,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-details h2,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-details h2 {
+    font-size: 17px !important;
+  }
+  html body section.product-listing .product-grid > .product-item.product-item--large .product-bottom,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-bottom,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-bottom {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  html body section.product-listing .product-grid > .product-item.product-item--large .product-add-to-bag,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-add-to-bag,
+  html body section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-add-to-bag {
+    width: auto !important;
+    padding: 0 18px !important;
+  }
 
   /* Editorial banners (if used) */
 
@@ -3118,28 +3228,7 @@ body.gk-filter-lock{overflow:hidden!important}
   color: #fff;
   margin:0 !important;
   text-transform: uppercase !important;
-  }.footer-brand p{font-size:14.5px;line-height:1.7;color:rgba(255,255,244,0.72);margin:0 0 22px;max-width:36ch;}.footer-signup{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}.footer-signup input{
-    font:inherit;
-    font-size:14.5px;
-    flex:1 1 200px;
-    min-width:0;
-    padding:13px 16px;
-    border-radius:8px;
-    border:1px solid rgba(255,255,244,0.32);
-    background:transparent;
-    color:#fff;
-  }.footer-signup input::placeholder{color:rgba(255,255,244,0.6);}.footer-signup button{
-    font:inherit;
-    font-size:13.5px;
-    letter-spacing:0;
-    text-transform:uppercase;
-    padding:13px 24px;
-    border:none;
-    border-radius:8px;
-    color:#fff;
-    cursor:pointer;
-    white-space:nowrap;
-  }.footer-contact{display:flex;flex-direction:column;gap:12px; margin: 33px 0;}.footer-contact span{
+  }.footer-brand p{font-size:14.5px;line-height:1.7;color:rgba(255,255,244,0.72);margin:0 0 22px;max-width:36ch;}.footer-contact{display:flex;flex-direction:column;gap:12px; margin: 33px 0;}.footer-contact span{
     display:flex;align-items:center;gap:11px;
     font-size:14.5px;
     color:#FFFFF4;
@@ -3416,19 +3505,6 @@ body.gk-filter-lock{overflow:hidden!important}
     max-width: 34ch !important;
     font-size: 13.5px !important;
     line-height: 1.55 !important;
-  }.footer-signup {
-    flex-wrap: nowrap !important;
-    gap: 7px !important;
-  }.footer-signup input {
-    min-width: 0 !important;
-    width: 100% !important;
-    flex: 1 1 auto !important;
-    font-size: 13px !important;
-    padding: 12px !important;
-  }.footer-signup button {
-    flex: 0 0 auto !important;
-    padding: 12px 14px !important;
-    font-size: 11.5px !important;
   }.footer-contact span {
     align-items: flex-start !important;
     font-size: 12.5px !important;
@@ -4624,7 +4700,6 @@ section.product-listing .product-grid > .product-item:hover .product-details,
 .topline,.navwrap,.site-footer,.footer-disclaimer{line-height:1.5}
 
 /* brand green for primary buttons (footer sign-up, bag drawer) */
-.footer-signup button{background:#FFFFF4 !important;color:#205007 !important}
 
 /* section titles: same font, weight and letter-spacing (sizes and colors stay as designed per section) */
 section h2,.footer-brand h2{font-family:"Arpona",Georgia,serif;font-weight:400;letter-spacing:0}
@@ -4638,13 +4713,14 @@ body.plp-page section.product-listing{background:#fff !important}
 /* PLP grid: the third large card (right) and the four small cards beside it must not overlap.
    (pdp base.css placements in the merged file were overriding the PLP third-banner rules) */
 @media (min-width:1001px){
+  body.plp-page section.product-listing .product-grid > .product-item.product-item--large-left-2{grid-column:3 / 5 !important;grid-row:6 / 8 !important}
   body.plp-page section.product-listing .product-grid > .product-item:nth-child(16){grid-column:1 !important;grid-row:6 !important}
   body.plp-page section.product-listing .product-grid > .product-item:nth-child(17){grid-column:2 !important;grid-row:6 !important}
   body.plp-page section.product-listing .product-grid > .product-item:nth-child(18){grid-column:1 !important;grid-row:7 !important}
   body.plp-page section.product-listing .product-grid > .product-item:nth-child(19){grid-column:2 !important;grid-row:7 !important}
 }
 @media (max-width:1000px){
-  
+  body.plp-page section.product-listing .product-grid > .product-item.product-item--large-left-2,
   body.plp-page section.product-listing .product-grid > .product-item:nth-child(16),
   body.plp-page section.product-listing .product-grid > .product-item:nth-child(17),
   body.plp-page section.product-listing .product-grid > .product-item:nth-child(18),
@@ -4765,9 +4841,6 @@ html:has(body.gk-menu-lock){overflow:hidden;}
 html body .site-footer .footer-grid{gap:28px 40px !important;align-items:start;}
 html body .site-footer .footer-brand h2{font-size:clamp(22px,2.2vw,28px) !important;line-height:1.15 !important;margin:0 0 8px !important;}
 html body .site-footer .footer-brand p{margin:0 0 14px !important;font-size:13.5px !important;}
-html body .site-footer .footer-signup{display:flex !important;flex-wrap:nowrap !important;gap:8px !important;margin:0 0 16px !important;}
-html body .site-footer .footer-signup input{flex:1 1 auto !important;min-width:0 !important;height:44px !important;}
-html body .site-footer .footer-signup button{flex:0 0 auto !important;height:44px !important;margin:0 !important;}
 html body .site-footer .footer-contact{gap:8px !important;}
 html body .site-footer .footer-contact span{font-size:13px !important;}
 html body .site-footer .footer-col h3{margin:4px 0 12px !important;font-size:12px !important;}
@@ -4790,27 +4863,19 @@ html body .site-footer .footer-bottom{margin-top:28px !important;padding:16px 0 
    Everything below overrides the approved v1 styles; slide numbers refer to the client deck.
    ===================================================================== */
 
-/* ---- Slides 2 + 8: hero photos were too dark (home and shop). The home photos are very dark
-   (mean brightness ~15%), so lift the photo itself and keep only a soft shade behind the text. ---- */
-.hero-scene .hero-slide{filter:brightness(1.75) saturate(1.08) contrast(1.04);}   /* home: very dark source photos */
-.plp-page .hero .hero-slide{filter:brightness(1.12) saturate(.96);}   /* shop: photos are fine, the shade was the problem */
-.hero .hero-scrim{
-  background:
-    linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 22%),
-    linear-gradient(90deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.30) 38%,rgba(0,0,0,0) 66%) !important;
-}
-.hero::before{background:radial-gradient(120% 80% at 50% 0%,rgba(0,0,0,0) 0%,rgba(0,0,0,.18) 100%) !important;}
-.hero .hero-copy h1,.hero .hero-copy .hero-lede{text-shadow:0 1px 18px rgba(0,0,0,.35);}
-.hero .hero-copy .hero-lede{color:#FFFFF4 !important;opacity:.95;}
+/* ---- Slides 2 + 8 (round 1), slides 2 + 3 (round 2): hero photos show their real colours.
+   Round 2: "no colour on top of the image". The source photos had a dark green grade baked in; they were
+   re-exported with neutral levels (assets/images/hero-slide-*.webp, bg1/bg2.webp), so no filter, scrim
+   or shade sits on top any more. Text stays readable with a soft text shadow only. ---- */
+.hero .hero-slide,.hero-scene .hero-slide,.plp-page .hero .hero-slide{filter:none !important;}
+.hero .hero-scrim{background:none !important;}
+.hero::before{background:none !important;}
+.hero .hero-copy h1,.hero .hero-copy .hero-lede{text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 20px rgba(0,0,0,.55);}
+.hero .hero-copy .hero-lede{color:#FFFFF4 !important;opacity:1;}
 /* home hero fills the first screen exactly (was a fixed 1189px), so the first scroll lands on products */
 .hero-scene > .hero{height:100vh !important;height:100svh !important;min-height:620px !important;max-height:1000px;}
-.hero-scene .hero::after{opacity:calc(var(--hero-p) * .45) !important;}
+.hero-scene .hero::after{opacity:0 !important;}   /* round 2: no shade on the hero photo, also while scrolling */
 @media (max-width:767px){
-  .hero .hero-scrim{
-    background:
-      linear-gradient(180deg,rgba(0,0,0,.40) 0%,rgba(0,0,0,0) 26%),
-      linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.22) 45%,rgba(0,0,0,0) 70%) !important;
-  }
   .hero-scene > .hero{height:min(86svh,720px) !important;min-height:540px !important;}
   .hero-scene > .hero .hero-copy{justify-content:flex-end !important;padding-bottom:48px !important;transform:none !important;}
   .hero .hero-copy h1{font-size:clamp(32px,9vw,40px) !important;line-height:1.1 !important;margin-bottom:12px !important;}
@@ -5138,3 +5203,83 @@ html body section.product-listing .product-listing-header .product-listing-title
 }
 /* PDP: "You may also like" aligns left like the FAQ and reviews titles above it
    (brand book p.65: avoid inconsistent alignment) */
+
+
+/* =====================================================================
+   CLIENT FEEDBACK V02, ROUND 2 (Goodricke Website Feedback 2 v02, Dec 2026)
+   Slide numbers refer to that deck.
+   ===================================================================== */
+
+/* ---- Slides 2 + 3: logo, menu and hero text use the full screen width with side margins
+   (was a centred 1071px box), on home and inside pages. Below 768px the mobile header is unchanged. ---- */
+:root{--gk-edge:clamp(24px,4vw,64px);}
+@media (min-width:768px){
+  html body .hero .navwrap{max-width:none !important;width:100% !important;margin:0 !important;
+    padding-left:var(--gk-edge) !important;padding-right:var(--gk-edge) !important;}
+  html body .hero .hero-copy{max-width:none !important;width:100% !important;margin-left:0 !important;margin-right:0 !important;
+    padding-left:var(--gk-edge) !important;padding-right:var(--gk-edge) !important;}
+  html body .hero .hero-copy > *{max-width:640px;}
+}
+
+/* ---- Slides 4 to 6: gaps. Section padding was already one value (--gk-sec, 96/56px). What still varied was
+   the space between a section's heading block and its content (20 to 66px). Now one value everywhere:
+   40px desktop, 28px mobile (8px grid). ---- */
+:root{--gk-head-gap:40px;}
+@media (max-width:767px){:root{--gk-head-gap:28px;}}
+html body section.region > h2{margin-bottom:var(--gk-head-gap) !important;}
+html body section.product-listing .product-listing-header{margin-bottom:var(--gk-head-gap) !important;}
+
+/* ---- Slide 7: the big "hero product" cards are back on the shop page (round 1 removed them by mistake).
+   Every product photo still uses one format: a square, contained frame. The big card is that same frame,
+   larger. Placement uses spans + dense packing (not nth-child), so it holds when India-only teas are hidden. ---- */
+html body section.product-listing .product-grid{grid-auto-flow:row dense !important;}
+html body section.product-listing .product-grid > .product-item.product-item--large{grid-column:-3 / -1 !important;grid-row:span 2 !important;}
+html body section.product-listing .product-grid > .product-item.product-item--large.product-item--large-left-1{grid-column:1 / 3 !important;}
+html body section.product-listing .product-grid > .product-item.product-item--large > .product-image{aspect-ratio:auto !important;flex:1 1 auto !important;min-height:0 !important;height:auto !important;display:flex !important;align-items:center;justify-content:center;}
+html body section.product-listing .product-grid > .product-item.product-item--large > .product-image > img{width:min(100%,420px) !important;height:auto !important;max-width:100% !important;max-height:100% !important;aspect-ratio:1 / 1;object-fit:contain !important;}
+@media (max-width:767px){
+  html body section.product-listing .product-grid > .product-item.product-item--large,
+  html body section.product-listing .product-grid > .product-item.product-item--large.product-item--large-left-1{grid-column:1 / -1 !important;grid-row:span 1 !important;}
+  html body section.product-listing .product-grid > .product-item.product-item--large > .product-image{aspect-ratio:1 / 1 !important;flex:0 0 auto !important;}
+  html body section.product-listing .product-grid > .product-item.product-item--large > .product-image > img{width:100% !important;height:100% !important;max-width:100% !important;}
+}
+
+/* ---- Slide 8: bigger product photo with safe margins (photo was ~55% of its frame), and a wider
+   gallery column on laptops (7 of 12 columns). ---- */
+
+/* ---- Slide 10: product info in the client's order: name, sub description, rating, price,
+   About the tea / Taste / Ingredients tabs, Format, Subscribe & save, Buy more save more,
+   quantity + Add to bag, pincode. (Frequently bought together and Explore the range follow.) ---- */
+/* tabs */
+/* format buttons: "Tea Bags" over "25 pcs" */
+/* Subscribe & save */
+/* Buy more, save more */
+
+/* ---- Slide 11: below the product, in the client's order: Preparation, Certifications,
+   They go together (pairings), The good way effect, Reviews, FAQs, You may also like. ---- */
+
+/* ---- Slide 12: newsletter sign-up as a highlighted band right above the footer, so the footer
+   itself takes less space (reference: TCW). A light tint of the brand green, so it stands out from both the
+   Morning Mist page and the green footer. ---- */
+.gk-subscribe{background:#FFFFF4;padding:var(--gk-sec) var(--gk-edge,24px) 0;}
+.gk-subscribe__inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;
+  padding:clamp(32px,5vw,56px) clamp(24px,5vw,64px);border-radius:28px 28px 0 0;background:rgba(32,80,7,.08);position:relative;overflow:hidden;}
+.gk-subscribe__inner::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;background:url("../assets/images/goodricke-icon-green.webp") center/contain no-repeat;opacity:.07;pointer-events:none;}
+.gk-subscribe h2{font-family:"Arpona",Georgia,serif;font-weight:400;font-size:30px;line-height:1.2;color:#042C05;margin:0 0 12px;}
+.gk-subscribe__copy p{margin:0;font-size:16px;line-height:1.6;color:rgba(4,44,5,.8);}
+.gk-subscribe__form{position:relative;z-index:1;margin:0;}
+.gk-subscribe__row{display:flex;gap:10px;}
+.gk-subscribe__row input{flex:1 1 auto;min-width:0;height:52px;padding:0 20px;border:1px solid rgba(4,44,5,.2);border-radius:999px;background:#fff;font:inherit;font-size:15px;color:#042C05;}
+.gk-subscribe__row input:focus{outline:2px solid #205007;outline-offset:2px;}
+.gk-subscribe__row button{flex:0 0 auto;height:52px;padding:0 28px;border:0;border-radius:999px;background:#205007;color:#FFFFF4;font:inherit;font-size:15px;cursor:pointer;transition:background .2s ease;}
+.gk-subscribe__row button:hover{background:#042C05;}
+.gk-subscribe__note{margin:10px 0 0 4px;font-size:12px;color:rgba(4,44,5,.65);}
+@media (max-width:767px){
+  .gk-subscribe{padding-left:0;padding-right:0;}
+  .gk-subscribe__inner{grid-template-columns:1fr;border-radius:24px 24px 0 0;}
+  .gk-subscribe h2{font-size:26px;}
+  .gk-subscribe__row{flex-direction:column;}
+  .gk-subscribe__row button{width:100%;}
+}
+/* the band sits flush on the footer; the footer's brand column now holds only the contact details */
+html body .site-footer .footer-brand .footer-contact{margin-top:0 !important;}

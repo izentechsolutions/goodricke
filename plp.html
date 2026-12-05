@@ -14,7 +14,7 @@
 <meta property="og:image" content="assets/images/og-image.jpg">
 <meta name="theme-color" content="#205007">
 
-<link rel="stylesheet" href="css/plp.css?v=ab709e1035">
+<link rel="stylesheet" href="css/plp.css?v=dd2d14cad0">
 </head>
 <body class="plp-page">
 <div aria-hidden="true" class="nav-panels" data-theme="dark" id="gkNavPanels">
@@ -185,7 +185,7 @@
 </div>
 </article>
 <!-- LARGE PRODUCT CARD: same product-card system, only spans 2 columns x 2 rows -->
-<article class="product-item" data-tags="Black Tea|Loose Leaf">
+<article class="product-item product-item--large" data-tags="Black Tea|Loose Leaf">
 <a aria-label="Nilgiri Frost Tea" class="product-image" data-images="assets/images/product-05.webp,assets/images/khaass-pack-2.webp,assets/images/shop-chai-leaf.webp" href="pdp.html">
 <span class="product-tag">LIMITED EDITION</span>
 <img alt="Nilgiri Frost Tea" src="assets/images/product-05.webp"/>
@@ -323,7 +323,7 @@
 </div>
 </article>
 <!-- LARGE PRODUCT CARD: same product-card system, only spans 2 columns x 2 rows -->
-<article class="product-item" data-tags="Oolong Tea|Loose Leaf">
+<article class="product-item product-item--large product-item--large-left-1" data-tags="Oolong Tea|Loose Leaf">
 <a aria-label="Peach Oolong" class="product-image" data-images="assets/images/product-05.webp,assets/images/khaass-pack-2.webp,assets/images/shop-chai-leaf.webp" href="pdp.html">
 <span class="product-tag">NEW</span>
 <img loading="lazy" decoding="async" alt="Peach Oolong" src="assets/images/product-05.webp"/>
@@ -516,7 +516,7 @@
 </div>
 </article>
 <!-- LARGE PRODUCT CARD: same product-card system, only spans 2 columns x 2 rows -->
-<article class="product-item" data-tags="Oolong Tea|Loose Leaf">
+<article class="product-item product-item--large product-item--large-left-2" data-tags="Oolong Tea|Loose Leaf">
 <a aria-label="Osmanthus Oolong" class="product-image" data-images="assets/images/product-05.webp,assets/images/khaass-pack-2.webp,assets/images/shop-chai-leaf.webp" href="pdp.html">
 <span class="product-tag">LIMITED EDITION</span>
 <img loading="lazy" decoding="async" alt="Osmanthus Oolong" src="assets/images/product-05.webp"/><span aria-label="Product quick actions" class="product-hover-actions">
@@ -988,15 +988,26 @@
 </div>
 </div>
 </section>
+<!-- Client feedback round 2, slide 12: highlighted newsletter sign-up above the footer (reference: TCW).
+     PLACEHOLDER: add a welcome offer line here if Goodricke wants one. On Shopify: customer form (newsletter) or the email app's form. -->
+<section class="gk-subscribe" aria-labelledby="gkSubscribeTitle">
+  <div class="gk-subscribe__inner">
+    <div class="gk-subscribe__copy">
+      <h2 id="gkSubscribeTitle">Be the first to know</h2>
+      <p>New harvests from our gardens, brewing tips and member offers, straight to your inbox.</p>
+    </div>
+    <form class="gk-subscribe__form" onsubmit="return false;">
+      <div class="gk-subscribe__row">
+        <input type="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required>
+        <button type="submit">Subscribe</button>
+      </div>
+      <p class="gk-subscribe__note">By subscribing you agree to receive emails from Goodricke. Unsubscribe anytime.</p>
+    </form>
+  </div>
+</section>
 <footer class="site-footer" id="contact" style="padding-bottom:10px;padding-top:56px;">
 <div class="footer-grid">
 <div class="footer-brand">
-<h2>Be the first to know</h2>
-<p>Sign up for information on special offers and new releases, straight to your inbox.</p>
-<form class="footer-signup" onsubmit="return false;">
-<input aria-label="Email address" placeholder="Enter your email" type="email"/>
-<button type="submit">Sign up</button>
-</form>
 <div class="footer-contact">
 <span><i><svg fill="none" viewbox="0 0 24 24"><path d="M5 7h14v10H5z" stroke="currentColor" stroke-width="1.7"></path><path d="M5 7l7 5 7-5" stroke="currentColor" stroke-width="1.7"></path></svg></i> feedback@goodricke.com</span>
 <span><i><svg fill="none" viewbox="0 0 24 24"><path d="M6 4h3l2 5-2 1.5a9 9 0 0 0 4.5 4.5L15 13l5 2v3a1.5 1.5 0 0 1-1.7 1.5C10.9 18.7 5.3 13.1 4.5 5.7A1.5 1.5 0 0 1 6 4z" stroke="currentColor" stroke-width="1.6"></path></svg></i> +91-9073601144</span>

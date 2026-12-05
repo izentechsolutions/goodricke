@@ -287,8 +287,28 @@ svg {
   vertical-align: middle;
 }
 
+table {
+  caption-side: bottom;
+  border-collapse: collapse;
+}
 
-tr {
+caption {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  color: var(--bs-secondary-color);
+  text-align: left;
+}
+
+th {
+  text-align: inherit;
+  text-align: -webkit-match-parent;
+}
+
+
+tbody,
+tr,
+td,
+th {
   border-color: inherit;
   border-style: solid;
   border-width: 0;
@@ -537,6 +557,36 @@ progress {
   .g-lg-5 {
     --bs-gutter-y: 3rem;
   }
+}
+.table {
+  --bs-table-color-type: initial;
+  --bs-table-bg-type: initial;
+  --bs-table-color-state: initial;
+  --bs-table-bg-state: initial;
+  --bs-table-color: var(--bs-emphasis-color);
+  --bs-table-bg: var(--bs-body-bg);
+  --bs-table-border-color: var(--bs-border-color);
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-color: var(--bs-emphasis-color);
+  --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
+  --bs-table-active-color: var(--bs-emphasis-color);
+  --bs-table-active-bg: rgba(var(--bs-emphasis-color-rgb), 0.1);
+  --bs-table-hover-color: var(--bs-emphasis-color);
+  --bs-table-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
+  width: 100%;
+  margin-bottom: 1rem;
+  vertical-align: top;
+  border-color: var(--bs-table-border-color);
+}
+.table > :not(caption) > * > * {
+  padding: 0.5rem 0.5rem;
+  color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+  background-color: var(--bs-table-bg);
+  border-bottom-width: var(--bs-border-width);
+  box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+}
+.table > tbody {
+  vertical-align: inherit;
 }
 
 .btn {
@@ -891,7 +941,7 @@ progress {
 }
 /* Brand: form controls use the brand font (browsers default them to Arial); browser-default bold -> Regular */
 button,input,select,textarea{font-family:inherit;}
-h1,h2,h3,b,strong{font-weight:400;}
+h1,h2,h3,b,strong,th{font-weight:400;}
 
 /* ==== Base layout and sections (v2) ==== */
 
@@ -3097,28 +3147,7 @@ body.gk-filter-lock{overflow:hidden!important}
   color: #fff;
   margin:0 !important;
   text-transform: uppercase !important;
-  }.footer-brand p{font-size:14.5px;line-height:1.7;color:rgba(255,255,244,0.72);margin:0 0 22px;max-width:36ch;}.footer-signup{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}.footer-signup input{
-    font:inherit;
-    font-size:14.5px;
-    flex:1 1 200px;
-    min-width:0;
-    padding:13px 16px;
-    border-radius:8px;
-    border:1px solid rgba(255,255,244,0.32);
-    background:transparent;
-    color:#fff;
-  }.footer-signup input::placeholder{color:rgba(255,255,244,0.6);}.footer-signup button{
-    font:inherit;
-    font-size:13.5px;
-    letter-spacing:0;
-    text-transform:uppercase;
-    padding:13px 24px;
-    border:none;
-    border-radius:8px;
-    color:#fff;
-    cursor:pointer;
-    white-space:nowrap;
-  }.footer-contact{display:flex;flex-direction:column;gap:12px; margin: 33px 0;}.footer-contact span{
+  }.footer-brand p{font-size:14.5px;line-height:1.7;color:rgba(255,255,244,0.72);margin:0 0 22px;max-width:36ch;}.footer-contact{display:flex;flex-direction:column;gap:12px; margin: 33px 0;}.footer-contact span{
     display:flex;align-items:center;gap:11px;
     font-size:14.5px;
     color:#FFFFF4;
@@ -3364,19 +3393,6 @@ body.gk-filter-lock{overflow:hidden!important}
     max-width: 34ch !important;
     font-size: 13.5px !important;
     line-height: 1.55 !important;
-  }.footer-signup {
-    flex-wrap: nowrap !important;
-    gap: 7px !important;
-  }.footer-signup input {
-    min-width: 0 !important;
-    width: 100% !important;
-    flex: 1 1 auto !important;
-    font-size: 13px !important;
-    padding: 12px !important;
-  }.footer-signup button {
-    flex: 0 0 auto !important;
-    padding: 12px 14px !important;
-    font-size: 11.5px !important;
   }.footer-contact span {
     align-items: flex-start !important;
     font-size: 12.5px !important;
@@ -4263,9 +4279,6 @@ section.product-listing .product-add-to-bag.is-added{
 .pdp-qty input::-webkit-outer-spin-button,.pdp-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pdp-cta{display:block;width:100%;border:0;border-radius:3px;background:var(--brand-green);color:#fff;font:400 13px/1 "Inter",sans-serif;letter-spacing:0;text-transform:uppercase;padding:18px;cursor:pointer;transition:background .25s}
 .pdp-cta:hover{background:#205007}
-.pdp-stories{display:flex;gap:18px;margin-bottom:22px}
-.pdp-story{background:none;border:0;padding:0;cursor:pointer;text-align:center;font:inherit;font-size:13px;color:var(--page-fg)}
-.pdp-story__ring{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;border:3px solid #BADBFA;overflow:hidden;background:var(--card-tint);font-family:"Arpona",serif;font-size:22px;color:var(--brand-green)}
 .pdp-desc{font-size:13px;line-height:1.55;margin:0 0 10px}
 .pdp-info{min-width:0}
 @media (min-width:768px){.pdp-gallery{position:sticky;top:96px}}
@@ -4306,30 +4319,27 @@ section.product-listing.pdp-related .product-grid > .product-item{grid-column:au
 .pdp-weight__opt.is-active span{color:#fff}
 .pdp-weight__save{display:block;width:100%;padding:5px 0;border-radius:4px;background:#A35917;color:#fff;font-size:11px;font-weight:400;letter-spacing:0;text-align:center;text-transform:uppercase}
 
-.pdp-story__ring{position:relative}
-.pdp-story__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;pointer-events:none}
-
 /* Learn more: description slides open top to bottom */
-.pdp-more{display:inline-block;padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--page-fg);cursor:pointer;text-align:left}
 
 /* Gift wrap checkbox */
 
 
 /* ==== PDP: product info ==== */
 /* Details / How To Brew tabs */
+.pdp-tabs{display:flex;gap:clamp(24px,5vw,56px);border-bottom:1px solid #e8e8e8;margin-bottom:clamp(24px,4vw,44px)}
+.pdp-tabs__tab{position:relative;padding:18px 0 14px;border:0;background:none;font:400 clamp(17px,2vw,20px)/1.2 "Inter",sans-serif;color:rgba(4,44,5,.55);cursor:pointer;transition:color .2s}
+.pdp-tabs__tab:hover{color:#042C05}
+.pdp-tabs__tab.is-active{color:#042C05}
+.pdp-tabs__tab.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#111}
+.pdp-tabs__tab:focus-visible{outline:2px solid var(--brand-green);outline-offset:4px}
 @keyframes pdpFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.pdp-about{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,5vw,56px) 24px;list-style:none;margin:0;padding:0}
-.pdp-about__item{display:flex;flex-direction:column;align-items:center;text-align:center}
-.pdp-about__item svg{width:clamp(40px,5vw,56px);height:clamp(40px,5vw,56px);fill:none;stroke:#205007;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#205007}
-.pdp-about__item h3{margin:18px 0 8px;font-family:"Inter",system-ui,sans-serif !important;font-weight:400;font-size:13px;letter-spacing:0;text-transform:uppercase;line-height:1.5;color:#042C05}
-.pdp-about__item p{margin:0;font-size:14px;font-weight:400;line-height:1.6;color:rgba(4,44,5,.72)}
 .pdp-brew{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px;list-style:none;margin:0;padding:0}
 .pdp-brew__step{display:flex;align-items:flex-start;gap:20px}
 .pdp-brew__icon{flex:0 0 clamp(64px,8vw,84px);width:clamp(64px,8vw,84px);height:clamp(64px,8vw,84px);display:grid;place-items:center;border-radius:50%;background:#FFFFF4;color:#205007}
 .pdp-brew__icon svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pdp-brew__step h3{margin:2px 0 8px;font-family:"Inter",system-ui,sans-serif !important;font-weight:400;font-size:13px;letter-spacing:0;text-transform:uppercase;line-height:1.5;color:#042C05}
 .pdp-brew__step p{margin:0;font-size:14px;font-weight:400;line-height:1.65;color:rgba(4,44,5,.72)}
-@media (max-width:991.98px){.pdp-about{grid-template-columns:repeat(2,1fr)}.pdp-brew{grid-template-columns:1fr}}
+@media (max-width:991.98px){.pdp-brew{grid-template-columns:1fr}}
 
 
 /* ==== Frequently bought together ==== */
@@ -4508,7 +4518,6 @@ section.product-listing .product-grid > .product-item:hover .product-details,
   /* pdp.css */
   :where(body.pdp-page) section.product-listing.pdp-related .product-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:14px !important}
   /* pdp-info.css */
-  :where(body.pdp-page) .pdp-about{grid-template-columns:repeat(2,1fr)}
   :where(body.pdp-page) .pdp-brew{grid-template-columns:1fr}
   /* fbt.css */
 }
@@ -4565,9 +4574,6 @@ section.product-listing .product-grid > .product-item:hover .product-details,
   :where(body.pdp-page) .site-footer{padding: 68px 16px 0 !important;}
   :where(body.pdp-page) .footer-grid{grid-template-columns: 1fr !important; gap: 34px !important;}
   :where(body.pdp-page) .footer-brand p{max-width: 34ch !important; font-size: 13.5px !important; line-height: 1.55 !important;}
-  :where(body.pdp-page) .footer-signup{flex-wrap: nowrap !important; gap: 7px !important;}
-  :where(body.pdp-page) .footer-signup input{min-width: 0 !important; width: 100% !important; flex: 1 1 auto !important; font-size: 13px !important; padding: 12px !important;}
-  :where(body.pdp-page) .footer-signup button{flex: 0 0 auto !important; padding: 12px 14px !important; font-size: 11.5px !important;}
   :where(body.pdp-page) .footer-contact span{align-items: flex-start !important; font-size: 12.5px !important; line-height: 1.45 !important;}
   :where(body.pdp-page) .footer-col h3{margin-bottom: 10px !important; font-size: 14px !important; position: relative !important;}
   :where(body.pdp-page) .footer-col h3::after{content: "+" !important; position: absolute !important; right: 0 !important; top: 0 !important; font-size: 16px !important;}
@@ -4742,7 +4748,6 @@ body.pdp-page .hero.hero--header-only{height:auto !important;min-height:0 !impor
 .topline,.navwrap,.site-footer,.footer-disclaimer{line-height:1.5}
 
 /* brand green for primary buttons (footer sign-up, bag drawer) */
-.footer-signup button{background:#FFFFF4 !important;color:#205007 !important}
 
 /* section titles: same font, weight and letter-spacing (sizes and colors stay as designed per section) */
 section h2,.pdp-related .pdp-related__title,.footer-brand h2{font-family:"Arpona",Georgia,serif;font-weight:400;letter-spacing:0}
@@ -4847,14 +4852,15 @@ html body.pdp-page .pdp-weight__save{background:transparent !important;color:var
 html body.pdp-page .pdp-cta{height:56px !important;border-radius:999px !important;background:var(--gk-green) !important;color:var(--gk-mist) !important;border:0 !important;font-size:15px !important;text-transform:uppercase !important;box-shadow:0 10px 24px rgba(32,80,7,0.18) !important;transition:background .25s ease,transform .25s ease !important;}
 html body.pdp-page .pdp-cta:hover{background:var(--gk-dark) !important;transform:translateY(-1px) !important;}
 /* story circles */
-html body.pdp-page .pdp-stories{gap:22px !important;margin:0 0 22px !important;}
-html body.pdp-page .pdp-story__ring{border:2px solid var(--gk-green) !important;padding:3px !important;background:var(--gk-mist) !important;}
-html body.pdp-page .pdp-story{color:var(--gk-dark) !important;font-size:13px !important;}
 /* description */
 html body.pdp-page .pdp-desc{font-size:15px !important;line-height:1.6 !important;color:var(--gk-dark) !important;}
 /* lower sections: centred uppercase Arpona titles, like the home page */
  html body.pdp-page .pdp-related__title{font-family:"Arpona",Georgia,serif !important;text-transform:uppercase !important;text-align:center !important;font-size:clamp(26px,2.4vw,32px) !important;line-height:1.2 !important;color:var(--gk-dark) !important;}
-html body.pdp-page .pdp-about__item svg, html body.pdp-page .pdp-brew__icon svg{color:var(--gk-green) !important;}
+html body.pdp-page .pdp-tabs{justify-content:center !important;gap:36px !important;border-bottom:1px solid var(--gk-line) !important;}
+html body.pdp-page .pdp-tabs__tab{color:var(--gk-muted) !important;}
+html body.pdp-page .pdp-tabs__tab.is-active{color:var(--gk-dark) !important;}
+html body.pdp-page .pdp-tabs__tab.is-active::after{background:var(--gk-green) !important;}
+ html body.pdp-page .pdp-brew__icon svg{color:var(--gk-green) !important;}
 html body.pdp-page .rv__score{background:transparent !important;color:var(--gk-dark) !important;font-family:"Inter",sans-serif !important;}
 @media (max-width:767px){
   html body.pdp-page .pdp-gallery__nav{width:40px !important;height:40px !important;}
@@ -4914,9 +4920,6 @@ html body.pdp-page .pdp-save{flex-basis:100%;font-size:14px;color:var(--gk-brown
 html body.pdp-page .pdp-actions{display:flex;align-items:center;gap:12px;}
 html body.pdp-page .pdp-actions .pdp-qty{flex:0 0 auto;height:56px !important;}
 html body.pdp-page .pdp-actions .pdp-cta{flex:1 1 auto;width:auto;}
-html body.pdp-page .pdp-assure{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin:18px 0 26px;padding:0;list-style:none;font-size:13px;color:var(--gk-muted);}
-html body.pdp-page .pdp-assure li{display:flex;align-items:center;gap:6px;}
-html body.pdp-page .pdp-assure svg{width:18px;height:18px;fill:none;stroke:var(--gk-green);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
 html body.pdp-page .pdp-desc{margin:0 0 22px !important;}
 html body.pdp-page .pdp-sticky{display:none;}
 @media (max-width:767px){
@@ -4975,11 +4978,6 @@ html body.pdp-page .pdp-pin__btn:hover{background:var(--gk-dark);}
 html body.pdp-page .pdp-pin__msg{margin:10px 4px 0;font-size:13px;color:var(--gk-green);}
 html body.pdp-page .pdp-pin__msg:empty{display:none;}
 html body.pdp-page .pdp-pin.is-error .pdp-pin__msg{color:#A35917;}
-html body.pdp-page .pdp-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 0;}
-html body.pdp-page .pdp-facts>div{padding:12px 14px;border-radius:12px;background:var(--gk-tint);}
-html body.pdp-page .pdp-facts>div:last-child{grid-column:1 / -1;}
-html body.pdp-page .pdp-facts dt{margin:0 0 4px;font-size:12px;font-weight:400;text-transform:uppercase;color:var(--gk-muted);}
-html body.pdp-page .pdp-facts dd{margin:0;font-size:14px;line-height:1.5;color:var(--gk-dark);}
 html body.pdp-page .pdp-certs{padding:34px 0;margin:40px 0 0;background:#205007;color:#FFFFF4;}
 html body.pdp-page .pdp-certs__list{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 56px;margin:0;padding:0;list-style:none;}
 html body.pdp-page .pdp-certs__list li{display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(255,255,244,0.85);}
@@ -4997,7 +4995,6 @@ html body.pdp-page .pdp-faq__item[open] summary::after{content:"\2212";}
 html body.pdp-page .pdp-faq__item summary:hover{color:var(--gk-green);}
 html body.pdp-page .pdp-faq__item p{margin:0 0 20px;font-size:15px;line-height:1.65;color:var(--gk-muted);}
 @media (max-width:767px){
-  html body.pdp-page .pdp-facts{grid-template-columns:1fr;}
   html body.pdp-page .pdp-certs__list{flex-direction:column;align-items:flex-start;gap:18px;max-width:320px;margin:0 auto;}
 }
 
@@ -5022,9 +5019,6 @@ html body.pdp-page .pdp-cta svg{width:20px;height:20px;flex:0 0 auto;}
 html body .site-footer .footer-grid{gap:28px 40px !important;align-items:start;}
 html body .site-footer .footer-brand h2{font-size:clamp(22px,2.2vw,28px) !important;line-height:1.15 !important;margin:0 0 8px !important;}
 html body .site-footer .footer-brand p{margin:0 0 14px !important;font-size:13.5px !important;}
-html body .site-footer .footer-signup{display:flex !important;flex-wrap:nowrap !important;gap:8px !important;margin:0 0 16px !important;}
-html body .site-footer .footer-signup input{flex:1 1 auto !important;min-width:0 !important;height:44px !important;}
-html body .site-footer .footer-signup button{flex:0 0 auto !important;height:44px !important;margin:0 !important;}
 html body .site-footer .footer-contact{gap:8px !important;}
 html body .site-footer .footer-contact span{font-size:13px !important;}
 html body .site-footer .footer-col h3{margin:4px 0 12px !important;font-size:12px !important;}
@@ -5047,12 +5041,14 @@ html body .site-footer .footer-bottom{margin-top:28px !important;padding:16px 0 
    Everything below overrides the approved v1 styles; slide numbers refer to the client deck.
    ===================================================================== */
 
-/* ---- Slides 2 + 8: hero photos were too dark (home and shop). The home photos are very dark
-   (mean brightness ~15%), so lift the photo itself and keep only a soft shade behind the text. ---- */   /* home: very dark source photos */   /* shop: photos are fine, the shade was the problem */
-.hero::before{background:radial-gradient(120% 80% at 50% 0%,rgba(0,0,0,0) 0%,rgba(0,0,0,.18) 100%) !important;}
+/* ---- Slides 2 + 8 (round 1), slides 2 + 3 (round 2): hero photos show their real colours.
+   Round 2: "no colour on top of the image". The source photos had a dark green grade baked in; they were
+   re-exported with neutral levels (assets/images/hero-slide-*.webp, bg1/bg2.webp), so no filter, scrim
+   or shade sits on top any more. Text stays readable with a soft text shadow only. ---- */
+.hero::before{background:none !important;}
 /* home hero fills the first screen exactly (was a fixed 1189px), so the first scroll lands on products */
 .hero-scene > .hero{height:100vh !important;height:100svh !important;min-height:620px !important;max-height:1000px;}
-.hero-scene .hero::after{opacity:calc(var(--hero-p) * .45) !important;}
+.hero-scene .hero::after{opacity:0 !important;}   /* round 2: no shade on the hero photo, also while scrolling */
 @media (max-width:767px){
   .hero-scene > .hero{height:min(86svh,720px) !important;min-height:540px !important;}
 }
@@ -5163,28 +5159,7 @@ html body.pdp-page .pdp-fbt2 h2.pdp-fbt2__title{font-family:"Inter",sans-serif !
 .pdp-fbt2 .pdp-fbt__add:hover{background:#205007;color:#FFFFF4;}
 
 /* Slide 10: details behind dropdowns */
-.pdp-more{margin-top:22px;border-top:1px solid rgba(32,80,7,.14);}
-.pdp-more,.pdp-fbt2,.pdp-plan{width:100%;align-self:stretch;}
-.pdp-more__item{border-bottom:1px solid rgba(32,80,7,.14);}
-.pdp-more__item > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:16px 2px;font-size:15px;color:#042C05;}
-.pdp-more__item > summary::-webkit-details-marker{display:none;}
-.pdp-more__item > summary::after{content:"+";font-size:20px;line-height:1;color:#205007;transition:transform .25s ease;}
-.pdp-more__item[open] > summary::after{transform:rotate(45deg);}
-.pdp-more__body{padding:0 2px 18px;font-size:14px;line-height:1.6;color:rgba(4,44,5,.85);}
-.pdp-more__body p{margin:0 0 10px;}
-.pdp-more__body .pdp-facts{margin:12px 0 0 !important;}
-.pdp-more__body .pdp-about{list-style:none;margin:0;padding:0;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;}
-.pdp-more__body .pdp-about__item{display:grid !important;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left !important;padding:10px 12px !important;border-radius:12px;background:rgba(32,80,7,.05);}
-.pdp-more__body .pdp-about__item svg{grid-row:1 / 3;width:30px !important;height:30px !important;margin:0 !important;}
-.pdp-more__body .pdp-about__item h3{margin:0 !important;font-size:11px !important;text-transform:uppercase;color:rgba(4,44,5,.6) !important;}
-.pdp-more__body .pdp-about__item p{margin:0 !important;font-size:13.5px !important;color:#042C05 !important;}
-.pdp-more__body .pdp-brew{list-style:none;margin:0;padding:0;display:grid !important;gap:10px !important;grid-template-columns:1fr !important;}
-.pdp-more__body .pdp-brew__step{display:flex !important;align-items:center;gap:12px;text-align:left !important;padding:0 !important;}
-.pdp-more__body .pdp-brew__icon{flex:0 0 52px;width:52px !important;height:52px !important;margin:0 !important;}
-.pdp-more__body .pdp-brew__step h3{margin:0 0 2px !important;font-size:12px !important;text-transform:uppercase;}
-.pdp-more__body .pdp-brew__step p{margin:0 !important;font-size:13.5px !important;}
-.pdp-more__links{display:flex;gap:18px;margin:14px 0 0;font-size:13.5px;}
-.pdp-more__links a{color:#205007;text-decoration:underline;text-underline-offset:3px;}
+.pdp-fbt2,.pdp-plan{width:100%;align-self:stretch;}
 html body.pdp-page .pdp-desc{margin:16px 0 10px !important;}
 
 /* Slide 14: FAQ right after the product, in two columns, first answer open */
@@ -5328,7 +5303,6 @@ html body.pdp-page .rv--compact .rv__actions .rv__all{margin:0 !important;}
   html body section.product-listing .product-item .product-add-to-bag{width:100% !important;min-width:0 !important;justify-content:center !important;}
 }
 /* Product page jump links (FAQs / Reviews): comfortable 32px tap height */
-.pdp-more__links a{display:inline-flex;align-items:center;min-height:32px;}
 /* Subscribe & save is switched off with the [hidden] attribute on .pdp-plan (pending client approval) */
 .pdp-plan[hidden]{display:none !important;}
 
@@ -5568,3 +5542,149 @@ html body.pdp-page section .pdp-related__title{font-size:30px !important;line-he
 /* PDP: "You may also like" aligns left like the FAQ and reviews titles above it
    (brand book p.65: avoid inconsistent alignment) */
 html body.pdp-page section.product-listing .pdp-related__title{text-align:left !important;}
+
+
+/* =====================================================================
+   CLIENT FEEDBACK V02, ROUND 2 (Goodricke Website Feedback 2 v02, Dec 2026)
+   Slide numbers refer to that deck.
+   ===================================================================== */
+
+/* ---- Slides 2 + 3: logo, menu and hero text use the full screen width with side margins
+   (was a centred 1071px box), on home and inside pages. Below 768px the mobile header is unchanged. ---- */
+:root{--gk-edge:clamp(24px,4vw,64px);}
+@media (min-width:768px){
+  html body .hero .navwrap{max-width:none !important;width:100% !important;margin:0 !important;
+    padding-left:var(--gk-edge) !important;padding-right:var(--gk-edge) !important;}
+}
+
+/* ---- Slides 4 to 6: gaps. Section padding was already one value (--gk-sec, 96/56px). What still varied was
+   the space between a section's heading block and its content (20 to 66px). Now one value everywhere:
+   40px desktop, 28px mobile (8px grid). ---- */
+:root{--gk-head-gap:40px;}
+@media (max-width:767px){:root{--gk-head-gap:28px;}}
+html body section.region > h2{margin-bottom:var(--gk-head-gap) !important;}
+html body.pdp-page section .pdp-related__title{margin-bottom:var(--gk-head-gap) !important;}
+html body.pdp-page section.rv .rv__head{margin-bottom:var(--gk-head-gap) !important;}
+
+/* ---- Slide 7: the big "hero product" cards are back on the shop page (round 1 removed them by mistake).
+   Every product photo still uses one format: a square, contained frame. The big card is that same frame,
+   larger. Placement uses spans + dense packing (not nth-child), so it holds when India-only teas are hidden. ---- */
+html body section.product-listing .product-grid{grid-auto-flow:row dense !important;}
+
+/* ---- Slide 8: bigger product photo with safe margins (photo was ~55% of its frame), and a wider
+   gallery column on laptops (7 of 12 columns). ---- */
+html body.pdp-page .pdp-gallery__slide img{width:84% !important;height:84% !important;padding:0 !important;object-fit:contain !important;}
+@media (min-width:992px){
+  html body.pdp-page .pdp__grid > .pdp-gallery{flex:0 0 auto !important;width:56% !important;}
+  html body.pdp-page .pdp__grid > .pdp-info{flex:0 0 auto !important;width:44% !important;}
+}
+
+/* ---- Slide 10: product info in the client's order: name, sub description, rating, price,
+   About the tea / Taste / Ingredients tabs, Format, Subscribe & save, Buy more save more,
+   quantity + Add to bag, pincode. (Frequently bought together and Explore the range follow.) ---- */
+html body.pdp-page .pdp-info .pdp-rating{margin:6px 0 14px !important;}
+html body.pdp-page .pdp-info .pdp-buyrow{margin-bottom:20px !important;}
+/* tabs */
+html body.pdp-page .pdp-itabs{margin:0 0 24px;border-top:1px solid var(--gk-line);padding-top:4px;}
+html body.pdp-page .pdp-tabs.pdp-tabs--info{justify-content:flex-start !important;gap:28px !important;margin:0 0 16px !important;}
+html body.pdp-page .pdp-tabs--info .pdp-tabs__tab{font-size:15px !important;padding:14px 0 12px !important;}
+html body.pdp-page .pdp-tabs__panel{font-size:15px;line-height:1.6;color:var(--gk-dark);}
+html body.pdp-page .pdp-tabs__panel[hidden]{display:none !important;}
+html body.pdp-page .pdp-tabs__panel .pdp-desc{margin:0 0 8px !important;}
+.pdp-readmore{margin:0 0 14px;}
+.pdp-readmore summary{cursor:pointer;color:var(--gk-green);font-size:14px;text-decoration:underline;text-underline-offset:3px;list-style:none;}
+.pdp-readmore summary::-webkit-details-marker{display:none;}
+.pdp-readmore[open] summary{margin-bottom:8px;}
+.pdp-readmore .pdp-long{margin:0;}
+.pdp-keyfacts,.pdp-cup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0 0 14px;}
+.pdp-keyfacts dt,.pdp-cup dt{font-size:12px;text-transform:uppercase;color:var(--gk-muted);font-weight:400;margin:0 0 2px;}
+.pdp-keyfacts dd,.pdp-cup dd{margin:0;font-size:14px;color:var(--gk-dark);}
+html body.pdp-page .pdp-tabs__panel .pdp-caffeine.pdp-caffeine--scale{margin:4px 0 12px !important;}
+.pdp-meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--gk-dark);}
+.pdp-meter__label{min-width:78px;}
+.pdp-meter__dots{display:inline-flex;gap:6px;}
+.pdp-meter__dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(32,80,7,.35);}
+.pdp-meter__dots i.is-on{background:#A35917;border-color:#A35917;}
+.pdp-meter__note{font-size:12px;color:var(--gk-muted);}
+.pdp-ingr{margin:0 0 14px;}
+.pdp-nutri{width:100%;border-collapse:collapse;font-size:14px;}
+.pdp-nutri caption{caption-side:top;text-align:left;font-size:12px;text-transform:uppercase;color:var(--gk-muted);padding:0 0 8px;}
+.pdp-nutri th,.pdp-nutri td{padding:8px 0;border-bottom:1px solid var(--gk-line);font-weight:400;text-align:left;color:var(--gk-dark);}
+.pdp-nutri td{text-align:right;}
+/* format buttons: "Tea Bags" over "25 pcs" */
+html body.pdp-page .pdp-format .pdp-weight__opt{height:auto !important;min-height:56px !important;padding:8px 16px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:2px !important;line-height:1.2 !important;}
+html body.pdp-page .pdp-format .pdp-weight__opt span{font-size:13px;color:var(--gk-muted);}
+html body.pdp-page .pdp-format .pdp-weight__opt.is-active span{color:var(--gk-green);}
+html body.pdp-page .pdp-format .pdp-weight__row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important;}
+html body.pdp-page .pdp-format .pdp-weight__item{align-items:stretch !important;min-width:0 !important;width:auto !important;}
+html body.pdp-page .pdp-format .pdp-weight__opt{width:100% !important;min-width:0 !important;white-space:nowrap;}
+html body.pdp-page .pdp-format .pdp-weight__save{text-align:center;}
+/* Subscribe & save */
+html body.pdp-page .pdp-plan{margin-top:20px !important;}
+/* Buy more, save more */
+.pdp-offer{margin:20px 0 0;}
+.pdp-offer__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.pdp-offer__tier{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border:1px dashed rgba(163,89,23,.55);border-radius:14px;background:transparent;color:var(--gk-dark);font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s ease,background .2s ease;}
+.pdp-offer__tier strong{font-weight:400;}
+.pdp-offer__tier span{font-size:12.5px;color:#A35917;}
+.pdp-offer__tier:hover{border-color:#A35917;}
+.pdp-offer__tier.is-on{border-style:solid;border-color:#A35917;background:rgba(163,89,23,.08);}
+.pdp-offer__msg{margin:8px 0 0;font-size:13px;color:var(--gk-muted);min-height:1.4em;}
+html body.pdp-page .pdp-info .pdp-actions{margin-top:16px !important;}
+html body.pdp-page .pdp-info .pdp-pin{margin-top:20px !important;}
+html body.pdp-page .pdp-info .pdp-fbt2{margin-top:24px !important;}
+html body.pdp-page .pdp-info .pdp-group{margin-top:24px !important;}
+
+/* ---- Slide 11: below the product, in the client's order: Preparation, Certifications,
+   They go together (pairings), The good way effect, Reviews, FAQs, You may also like. ---- */
+html body.pdp-page section.pdp-prep,html body.pdp-page section.pdp-good{padding-top:var(--gk-sec) !important;padding-bottom:var(--gk-sec) !important;background:#FFFFF4;}
+.pdp-prep__title,.pdp-good__title{font-family:"Arpona",serif;font-weight:400;font-size:30px;line-height:1.2;color:var(--gk-dark);margin:0 0 var(--gk-head-gap);}
+@media (max-width:767px){.pdp-prep__title,.pdp-good__title{font-size:26px;}}
+.pdp-prep__facts{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.pdp-prep__facts li{display:flex;flex-direction:column;gap:4px;padding:20px;border:1px solid var(--gk-line);border-radius:18px;background:#fff;}
+.pdp-prep__facts svg{width:26px;height:26px;fill:none;stroke:#205007;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px;}
+.pdp-prep__facts span{font-size:12px;text-transform:uppercase;color:var(--gk-muted);}
+.pdp-prep__facts strong{font-weight:400;font-size:15px;color:var(--gk-dark);}
+html body.pdp-page .pdp-prep .pdp-brew{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important;margin:0 !important;padding:0 !important;}
+@media (max-width:767px){
+  .pdp-prep__facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px;}
+  .pdp-prep__facts li{padding:16px;}
+  html body.pdp-page .pdp-prep .pdp-brew{grid-template-columns:1fr !important;gap:10px !important;}
+}
+html body.pdp-page section.pdp-pairings{padding-top:var(--gk-sec) !important;padding-bottom:var(--gk-sec) !important;}
+html body.pdp-page section.pdp-pairings .pdp-related__title{margin-bottom:12px !important;}
+.pdp-pairings__sub{margin:0 0 var(--gk-head-gap);font-size:15px;color:var(--gk-muted);}
+.pdp-good__inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;}
+.pdp-good__media img{display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:26px;}
+.pdp-good__copy > p{font-size:16px;line-height:1.6;color:var(--gk-dark);margin:0 0 24px;}
+.pdp-good__title{margin-bottom:16px;}
+.pdp-good__points{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+.pdp-good__points li{padding-left:16px;border-left:2px solid #CAAA2C;font-size:14px;color:var(--gk-muted);}
+.pdp-good__points strong{display:block;font-weight:400;font-size:15px;color:var(--gk-dark);}
+@media (max-width:767px){.pdp-good__inner{grid-template-columns:1fr;}}
+
+/* ---- Slide 12: newsletter sign-up as a highlighted band right above the footer, so the footer
+   itself takes less space (reference: TCW). A light tint of the brand green, so it stands out from both the
+   Morning Mist page and the green footer. ---- */
+.gk-subscribe{background:#FFFFF4;padding:var(--gk-sec) var(--gk-edge,24px) 0;}
+.gk-subscribe__inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;
+  padding:clamp(32px,5vw,56px) clamp(24px,5vw,64px);border-radius:28px 28px 0 0;background:rgba(32,80,7,.08);position:relative;overflow:hidden;}
+.gk-subscribe__inner::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;background:url("../assets/images/goodricke-icon-green.webp") center/contain no-repeat;opacity:.07;pointer-events:none;}
+.gk-subscribe h2{font-family:"Arpona",Georgia,serif;font-weight:400;font-size:30px;line-height:1.2;color:#042C05;margin:0 0 12px;}
+.gk-subscribe__copy p{margin:0;font-size:16px;line-height:1.6;color:rgba(4,44,5,.8);}
+.gk-subscribe__form{position:relative;z-index:1;margin:0;}
+.gk-subscribe__row{display:flex;gap:10px;}
+.gk-subscribe__row input{flex:1 1 auto;min-width:0;height:52px;padding:0 20px;border:1px solid rgba(4,44,5,.2);border-radius:999px;background:#fff;font:inherit;font-size:15px;color:#042C05;}
+.gk-subscribe__row input:focus{outline:2px solid #205007;outline-offset:2px;}
+.gk-subscribe__row button{flex:0 0 auto;height:52px;padding:0 28px;border:0;border-radius:999px;background:#205007;color:#FFFFF4;font:inherit;font-size:15px;cursor:pointer;transition:background .2s ease;}
+.gk-subscribe__row button:hover{background:#042C05;}
+.gk-subscribe__note{margin:10px 0 0 4px;font-size:12px;color:rgba(4,44,5,.65);}
+@media (max-width:767px){
+  .gk-subscribe{padding-left:0;padding-right:0;}
+  .gk-subscribe__inner{grid-template-columns:1fr;border-radius:24px 24px 0 0;}
+  .gk-subscribe h2{font-size:26px;}
+  .gk-subscribe__row{flex-direction:column;}
+  .gk-subscribe__row button{width:100%;}
+}
+/* the band sits flush on the footer; the footer's brand column now holds only the contact details */
+html body .site-footer .footer-brand .footer-contact{margin-top:0 !important;}
