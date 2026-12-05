@@ -71,7 +71,7 @@ h1,h2,h3,h4,h5,h6,b,strong,th{font-weight:400;}
     position:absolute;
     inset:0;
     z-index:0;
-    background:url('../assets/images/hero-slide-4.webp') center/auto 1200px no-repeat;
+    background:url('../assets/images/hero-slide-4.webp?v=2') center/auto 1200px no-repeat;
     animation:heroZoom 26s ease-out forwards;
     will-change:transform;
   }
@@ -9639,11 +9639,11 @@ body.plp-page section.product-listing{background:#fff !important}
 
 /* ==== Mobile image variants (≤767px): same photos at 900px wide, so phones don't download 2600px backgrounds ==== */
 @media (max-width:767px){
-  .hero-slide[style*="hero-slide-2.webp"]{background-image:url("../assets/images/hero-slide-2-m.webp") !important;}
-  .hero-slide[style*="hero-slide-3.webp"]{background-image:url("../assets/images/hero-slide-3-m.webp") !important;}
-  .hero-slide[style*="hero-slide-4.webp"]{background-image:url("../assets/images/hero-slide-4-m.webp") !important;}
-  .hero-slide[style*="bg1.webp"]{background-image:url("../assets/images/bg1-m.webp") !important;}
-  .hero-slide[style*="bg2.webp"]{background-image:url("../assets/images/bg2-m.webp") !important;}
+  .hero-slide[style*="hero-slide-2.webp"]{background-image:url("../assets/images/hero-slide-2-m.webp?v=2") !important;}
+  .hero-slide[style*="hero-slide-3.webp"]{background-image:url("../assets/images/hero-slide-3-m.webp?v=2") !important;}
+  .hero-slide[style*="hero-slide-4.webp"]{background-image:url("../assets/images/hero-slide-4-m.webp?v=2") !important;}
+  .hero-slide[style*="bg1.webp"]{background-image:url("../assets/images/bg1-m.webp?v=2") !important;}
+  .hero-slide[style*="bg2.webp"]{background-image:url("../assets/images/bg2-m.webp?v=2") !important;}
   .unbox-slide[style*="unbox-slide-1.webp"]{background-image:url("../assets/images/unbox-slide-1-m.webp") !important;}
   .unbox-slide[style*="unbox-slide-2.webp"]{background-image:url("../assets/images/unbox-slide-2-m.webp") !important;}
   .region[style*="region-section-bg.webp"]{background-image:url("../assets/images/region-section-bg-m.webp") !important;}
@@ -9932,7 +9932,7 @@ html body .site-footer .footer-bottom{margin-top:28px !important;padding:16px 0 
 
 /* ---- Slides 2 + 8 (round 1), slides 2 + 3 (round 2): hero photos show their real colours.
    Round 2: "no colour on top of the image". The source photos had a dark green grade baked in; they were
-   re-exported with neutral levels (assets/images/hero-slide-*.webp, bg1/bg2.webp), so no filter, scrim
+   re-exported with neutral levels (assets/images/hero-slide-*.webp, bg1/bg2.webp, now ?v=2 so cached copies refresh), so no filter, scrim
    or shade sits on top any more. Text stays readable with a soft text shadow only. ---- */
 .hero .hero-slide,.hero-scene .hero-slide,.plp-page .hero .hero-slide{filter:none !important;}
 .hero .hero-scrim{background:none !important;}
