@@ -551,6 +551,14 @@ progress {
   }
 }
 @media (min-width: 992px) {
+  .col-lg-5 {
+    flex: 0 0 auto;
+    width: 41.66666667%;
+  }
+  .col-lg-7 {
+    flex: 0 0 auto;
+    width: 58.33333333%;
+  }
   .g-lg-5 {
     --bs-gutter-x: 3rem;
   }
@@ -5756,3 +5764,35 @@ html body.pdp-page .pdp-info .pdp-pin{border:0 !important;background:none !impor
 html body.pdp-page .pdp-info .pdp-pin__label{font-size:14px !important;margin-bottom:8px !important;}
 /* savings line in the brand green, brown kept for the one badge */
 html body.pdp-page .pdp-info .pdp-save{color:var(--gk-green) !important;}
+
+/* ==========================================================================
+   PRODUCT PAGE: FBT + EXPLORE THE RANGE BELOW THE PRODUCT (person's decision 2026-12-10)
+   ========================================================================== */
+.pdp-extras{margin-top:56px;padding-top:48px;border-top:1px solid rgba(32,80,7,.14);}
+.pdp-extras__col:has(> [hidden]),.pdp-extras__col:has(> .is-empty){display:none;}
+html body.pdp-page .pdp-extras .pdp-fbt2{margin:0;padding:0;border:0;background:transparent;}
+html body.pdp-page .pdp-extras h2.pdp-fbt2__title,html body.pdp-page .pdp-extras .pdp .pdp-group__title,html body.pdp-page .pdp .pdp-extras h2.pdp-group__title{font-family:"Arpona",serif !important;font-weight:400 !important;font-size:26px !important;line-height:1.2 !important;text-transform:none !important;letter-spacing:0 !important;color:var(--gk-dark) !important;margin:0 0 24px !important;text-align:left !important;}
+html body.pdp-page .pdp-extras .pdp-fbt2__row{padding:14px 0;grid-template-columns:auto 64px 1fr auto;gap:16px;}
+html body.pdp-page .pdp-extras .pdp-fbt2__row img{width:64px;height:64px;}
+html body.pdp-page .pdp-extras .pdp-fbt2__name{font-size:15px;}
+html body.pdp-page .pdp-extras .pdp-fbt2__name em{text-transform:none;font-size:12px;color:rgba(4,44,5,.72);}
+html body.pdp-page .pdp-extras .pdp-fbt2__price{font-size:15px;}
+html body.pdp-page .pdp-extras .pdp-fbt2__foot{margin-top:6px;padding-top:18px;}
+html body.pdp-page .pdp-extras .pdp-fbt2__foot .pdp-fbt__save{color:#205007;}
+html body.pdp-page .pdp-extras .pdp-group{margin:0;}
+html body.pdp-page .pdp-extras .pdp-group__item{flex-basis:calc((100% - 20px) / 2.5);}
+html body.pdp-page .pdp-extras .pdp-group__img{height:96px;}
+html body.pdp-page .pdp-extras .pdp-group__name{font-size:13.5px;}
+@media (max-width:991px){ html body.pdp-page .pdp-extras__col + .pdp-extras__col{margin-top:24px;} }
+@media (max-width:767px){
+  .pdp-extras{margin-top:40px;padding-top:32px;}
+  html body.pdp-page .pdp-extras h2.pdp-fbt2__title,html body.pdp-page .pdp .pdp-extras h2.pdp-group__title{font-size:22px !important;margin-bottom:16px !important;}
+  html body.pdp-page .pdp-extras .pdp-fbt2__row{grid-template-columns:auto 48px 1fr auto;gap:12px;padding:10px 0;}
+  html body.pdp-page .pdp-extras .pdp-fbt2__row img{width:48px;height:48px;}
+  html body.pdp-page .pdp-extras .pdp-fbt2__name,html body.pdp-page .pdp-extras .pdp-fbt2__price{font-size:14px;}
+}
+html body.pdp-page .pdp-extras .pdp-fbt__add{text-transform:none !important;letter-spacing:0 !important;background:#205007;color:#FFFFF4;padding:12px 22px;font-size:14px;}
+html body.pdp-page .pdp-extras .pdp-fbt__add:hover{background:#042C05;}
+html body.pdp-page .pdp-extras .pdp-group__img{overflow:hidden;}
+html body.pdp-page .pdp .pdp-extras .pdp-group__img img{height:96px !important;max-height:96px !important;width:auto !important;}
+@media (max-width:599px){ html body.pdp-page .pdp .pdp-extras .pdp-group__img img{height:74px !important;max-height:74px !important;} html body.pdp-page .pdp-extras .pdp-group__img{height:74px;} }
