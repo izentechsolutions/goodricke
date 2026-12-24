@@ -879,3 +879,38 @@ try { (function(){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(); } catch (e) { console.error("Carousel arrows", e); }
+
+// ==== Bestsellers: Best Seller / New Arrivals / Featured ====
+/* Each card lists the tabs it belongs to (data-tabs). A tab shows only its cards and resets
+   the row to the start. India-only teas stay hidden abroad (.gk-not-sold), whatever the tab.
+   On Shopify: one collection per tab (or product tags), rendered into the same row. */
+try { (function(){
+  var box = document.querySelector('.goodricke-product-filters');
+  var row = document.querySelector('.goodricke-products-section .gk-product-row');
+  if (!box || !row) return;
+  var btns = [].slice.call(box.querySelectorAll('button[data-tab]'));
+  var cards = [].slice.call(row.querySelectorAll('.gk-product-card[data-tabs]'));
+  function show(tab){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.tab === tab)); });
+    cards.forEach(function(c){ c.classList.toggle('gk-tab-hide', (' ' + c.dataset.tabs + ' ').indexOf(' ' + tab + ' ') < 0); });
+    row.scrollLeft = 0;
+    row.dispatchEvent(new Event('scroll'));          /* arrows and the side-scroll cue update */
+    window.dispatchEvent(new Event('resize'));
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
+  show((btns.filter(function(b){ return b.getAttribute('aria-pressed') === 'true'; })[0] || btns[0]).dataset.tab);
+})(); } catch (e) { console.error("Bestsellers tabs", e); }
+
+// ==== Home hero: rotate the photos ====
+/* Cross-fades the hero photos every 6 s (opacity transition in CSS). Pauses while the tab is
+   hidden or the hero is scrolled away; stays on the first photo for reduced-motion users. */
+try { (function(){
+  var slides = [].slice.call(document.querySelectorAll('.hero-scene .hero-slide'));
+  if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = Math.max(0, slides.findIndex(function(s){ return s.classList.contains('active'); })), timer = null, inView = true;
+  function go(){ slides[i].classList.remove('active'); i = (i + 1) % slides.length; slides[i].classList.add('active'); }
+  function run(){ clearInterval(timer); timer = null; if (inView && !document.hidden) timer = setInterval(go, 6000); }
+  document.addEventListener('visibilitychange', run);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ inView = en[0].isIntersecting; run(); }).observe(slides[0].closest('.hero'));
+  run();
+})(); } catch (e) { console.error("Home hero rotation", e); }
