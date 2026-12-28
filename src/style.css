@@ -10842,9 +10842,12 @@ html body.pdp-page section.pdp-certs{margin-top:0;}
 /* Preparation: same heading-to-content gap as every other section (was 8px) */
 html body.pdp-page .pdp-prep .pdp-prep__title{margin-bottom:var(--gk-head-gap) !important;}
 
-/* Newsletter box: a card with the same space below it as above, instead of sitting flush on the footer.
+/* Newsletter box: a card with the same space above and below, half the normal section gap (48/32px): it closes
+   the page together with the footer, so a full section gap on both sides read as too much blank space.
    On phones it gets side margins too, so the rounded corners do not touch the screen edge. */
-html body section.gk-subscribe{padding-bottom:var(--gk-sec);}
+:root{--gk-news-gap:48px;}
+@media (max-width:767px){:root{--gk-news-gap:32px;}}
+html body section.gk-subscribe{padding-top:var(--gk-news-gap);padding-bottom:var(--gk-news-gap);}
 html body .gk-subscribe .gk-subscribe__inner{border-radius:28px;}
 @media (max-width:767px){
   html body section.gk-subscribe{padding-left:16px;padding-right:16px;}
