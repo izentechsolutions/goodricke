@@ -21,4 +21,15 @@ Source deck: *Goodricke Website Feedback 2 v02.pptx* (11 slides). Styles are in 
 - Taste notes, sweetness levels, ingredients and the nutrition table (typical values for brewed black tea).
 - Buy more save more tiers (2 = 5%, 3 = 10%, 5+ = 15%) and Subscribe & save 10%.
 - "They go together" products, and the image and copy for "The good way effect".
-- Shop page big cards use the 272px SuperCup pack shot; larger pack shots are needed for sharp big cards and product page photos.
+- Shop page: most product names do not match the pack in the photo (for example "Earl Grey Classic" shows Khaass). The final product list, with a photo set per tea, is needed.
+- Shop page: English Breakfast, Chamomile Blossom and Rose Black Tea have one photo only, and the red Chai pack has no second photo of its own, so its hover photos show the green pack.
+
+## Shop page review (both decks and the brand book)
+Styles: "SHOP PAGE REVIEW" at the end of `src/style.css`.
+- Banner 320px (300px on phones, was 400px). Arrows moved to the bottom right, clear of the title; stronger text shadow, still no colour on the photo.
+- Products and newsletter box use the same side margin as the logo and the title. Five cards per row from 1600px.
+- One gap between cards (16px, 8px on phones) and one photo format: the pack sits below the tag and above the dots.
+- The three big cards stay (round 2, slide 7) but show three different teas with sharp photos, and names and prices taken from the home page.
+- `pack-*.webp` are trimmed copies of existing photos; the cut-off neighbouring packs are gone.
+- Phones: the wishlist heart sits below the pack, and the quick view button, which does nothing yet, is hidden.
+- A filtered or sorted list shows every card at normal size, so results keep their order and leave no holes.

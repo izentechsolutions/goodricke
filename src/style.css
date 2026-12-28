@@ -9154,14 +9154,6 @@ section.product-listing .product-grid > .product-item:hover,
   color:rgba(255,255,255,.6) !important;
 }
 
-/* ==== PLP only: hero banner height 400px ==== */
-body.plp-page .hero-scene > .hero,
-body.plp-page .hero-scene .hero{
-  height:400px !important;
-  min-height:400px !important;
-  max-height:400px !important;
-}
-
 /* ==== Product text area: no background of its own (all pages) ==== */
 section.product-listing .product-item .product-details,
 section.product-listing .product-grid > .product-item .product-details,
@@ -9566,23 +9558,6 @@ section h2,.pdp-related .pdp-related__title,.pdp-fbt__title,.footer-brand h2{fon
 /* PLP page background */
 body.plp-page,
 body.plp-page section.product-listing{background:#fff !important}
-
-/* PLP grid: the third large card (right) and the four small cards beside it must not overlap.
-   (pdp base.css placements in the merged file were overriding the PLP third-banner rules) */
-@media (min-width:1001px){
-  body.plp-page section.product-listing .product-grid > .product-item.product-item--large-left-2{grid-column:3 / 5 !important;grid-row:6 / 8 !important}
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(16){grid-column:1 !important;grid-row:6 !important}
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(17){grid-column:2 !important;grid-row:6 !important}
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(18){grid-column:1 !important;grid-row:7 !important}
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(19){grid-column:2 !important;grid-row:7 !important}
-}
-@media (max-width:1000px){
-  body.plp-page section.product-listing .product-grid > .product-item.product-item--large-left-2,
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(16),
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(17),
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(18),
-  body.plp-page section.product-listing .product-grid > .product-item:nth-child(19){grid-column:auto !important;grid-row:auto !important}
-}
 
 /* Filter & Sort accordion: slow, smooth open/close (height follows the real content, not a 1200px guess) */
 .gk-filter-section{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .9s cubic-bezier(.4,0,.2,1)}
@@ -10191,7 +10166,6 @@ html body.pdp-page .rv--compact .rv__actions .rv__all{margin:0 !important;}
 }
 /* Shop hero: the "Shop" title was pulled up over the logo and nav (fixed -108px shift) at 1024px and below */
 .plp-page .hero .hero-copy{transform:none !important;}
-.plp-page .hero{height:auto !important;min-height:400px !important;}
 .plp-page .hero .hero-copy{padding-top:12px !important;padding-bottom:48px !important;}
 /* Instagram reels: two per row on tablets (was one 768 x 1365 px reel per screen) */
 @media (min-width:600px) and (max-width:900px){
@@ -10205,8 +10179,6 @@ html body.pdp-page .rv--compact .rv__actions .rv__all{margin:0 !important;}
 /* Small text links: at least 24px tall to tap */
 .pdp-rating{min-height:28px;align-items:center;}
 .insta-handle{display:inline-flex !important;align-items:center;min-height:32px;}
-/* Shop hero: keep the title clear of the slider arrows on tablets / small laptops */
-@media (min-width:768px) and (max-width:1279px){.plp-page .hero .hero-copy{padding-left:72px !important;padding-right:72px !important;}}
 
 /* =================== Round 3: menu icon and side-scroll peek =================== */
 /* Scrolled header: a standard three-line menu icon (turns into an X when open) instead of the word "Menu" */
@@ -10853,3 +10825,58 @@ html body .gk-subscribe .gk-subscribe__inner{border-radius:28px;}
   html body section.gk-subscribe{padding-left:16px;padding-right:16px;}
   html body .gk-subscribe .gk-subscribe__inner{border-radius:24px;}
 }
+
+/* =====================================================================
+   SHOP PAGE REVIEW (both client decks + brand book)
+   ===================================================================== */
+/* Banner: 320px (300px on phones), so the first row of products shows on the first screen. */
+html body.plp-page .hero-scene > .hero{height:320px !important;min-height:320px !important;max-height:320px !important;}
+/* The photo keeps its real colours (round 2, slide 3), so only the letters carry a shadow. */
+html body.plp-page .hero .hero-copy h1,
+html body.plp-page .hero .hero-copy .hero-lede{color:#FFFFF4 !important;text-shadow:0 0 2px rgba(0,0,0,.75),0 1px 4px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.7),0 0 32px rgba(0,0,0,.6);}
+html body.plp-page .hero .hero-copy .hero-lede{max-width:480px;text-wrap:balance;}
+@media (min-width:768px){html body.plp-page .hero .hero-copy .hero-lede{font-size:18px !important;line-height:1.5 !important;}}
+@media (min-width:768px){
+  /* arrows: a pair at the bottom right on the page margin, clear of the title */
+  html body.plp-page .hero .hero-arrow{top:auto !important;bottom:24px !important;left:auto !important;transform:none !important;opacity:1;pointer-events:auto;}
+  html body.plp-page .hero .hero-arrow--prev{right:calc(var(--gk-edge) + 48px) !important;}
+  html body.plp-page .hero .hero-arrow--next{right:var(--gk-edge) !important;}
+}
+@media (max-width:767px){
+  html body.plp-page .hero-scene > .hero{height:300px !important;min-height:300px !important;max-height:300px !important;}
+  html body.plp-page .hero .hero-copy{padding-bottom:64px !important;}
+}
+
+/* Products and newsletter box use the screen width with the same side margin as the logo and the title (round 2, slide 3). */
+html body.plp-page section.product-listing{padding-left:var(--gk-edge) !important;padding-right:var(--gk-edge) !important;}
+html body.plp-page section.product-listing > .container{max-width:none !important;width:100% !important;padding-left:0 !important;padding-right:0 !important;margin:0 !important;}
+html body.plp-page section.product-listing .product-listing-header{max-width:none !important;}
+html body.plp-page section.product-listing .product-grid{max-width:none !important;gap:16px !important;}
+html body.plp-page .gk-subscribe .gk-subscribe__inner{max-width:none;}
+@media (min-width:1600px){html body.plp-page section.product-listing .product-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important;}}
+@media (max-width:767px){
+  html body.plp-page section.product-listing,
+  html body.plp-page section.gk-subscribe{padding-left:20px !important;padding-right:20px !important;}
+  html body.plp-page section.product-listing .product-grid{gap:8px !important;}
+}
+
+/* One photo format on every card and screen: the pack sits in a clear area below the tag and above the dots. */
+html body.plp-page section.product-listing .product-grid > .product-item{padding:8px 8px 16px !important;}
+html body.plp-page section.product-listing .product-grid > .product-item > .product-image{width:100% !important;margin:0 0 12px !important;padding:44px 24px 32px !important;box-sizing:border-box !important;border-radius:12px !important;}
+html body.plp-page section.product-listing .product-grid > .product-item > .product-details{padding:0 8px !important;}
+html body.plp-page section.product-listing .product-item .product-image .product-tag{top:12px !important;left:12px !important;}
+@media (max-width:767px){
+  html body.plp-page section.product-listing .product-grid > .product-item > .product-image{aspect-ratio:4 / 5 !important;padding:36px 8px 44px !important;}
+  html body.plp-page section.product-listing .product-grid > .product-item.product-item--large > .product-image{aspect-ratio:1 / 1 !important;}
+  html body.plp-page section.product-listing .product-item .product-image .product-tag{top:8px !important;left:8px !important;}
+}
+/* Touch screens show the card buttons all the time: keep only the wishlist heart, in the corner below the pack. */
+@media (hover:none),(max-width:767px){
+  html body.plp-page section.product-listing .product-quickview{display:none !important;}
+  html body.plp-page section.product-listing .product-hover-actions{top:auto !important;bottom:8px !important;right:8px !important;}
+}
+/* Filtered or sorted list: every card is the normal size, so the results keep their order and leave no holes. */
+html body.plp-page section.product-listing .product-grid.is-refined > .product-item.product-item--large.product-item--large{grid-column:auto !important;grid-row:auto !important;}
+html body.plp-page section.product-listing .product-grid.is-refined > .product-item.product-item--large > .product-image{aspect-ratio:1 / 1 !important;flex:0 0 auto !important;}
+html body.plp-page section.product-listing .product-grid.is-refined > .product-item.product-item--large > .product-image > img{width:100% !important;height:100% !important;}
+@media (max-width:767px){html body.plp-page section.product-listing .product-grid.is-refined > .product-item.product-item--large > .product-image{aspect-ratio:4 / 5 !important;}}
