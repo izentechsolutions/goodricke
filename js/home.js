@@ -914,3 +914,16 @@ try { (function(){
   if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ inView = en[0].isIntersecting; run(); }).observe(slides[0].closest('.hero'));
   run();
 })(); } catch (e) { console.error("Home hero rotation", e); }
+
+// ==== Product cards: photo and "view" button open the product page ====
+try { (function(){
+  document.addEventListener('click', function (e) {
+    var hit = e.target.closest('.gkr-media, .gks-media');
+    if (!hit) return;
+    var btn = e.target.closest('button');
+    if (btn && !/^View /.test(btn.getAttribute('aria-label') || '')) return;   /* wishlist keeps its own action */
+    if (e.target.closest('a')) return;
+    var link = hit.closest('.range-card, .gk-product-card').querySelector('.gk-card-link');
+    if (link) link.click();
+  });
+})(); } catch (e) { console.error('Product cards: open product page', e); }
