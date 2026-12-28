@@ -6399,3 +6399,23 @@ html body .site-footer .footer-bottom .footer-disclaimer{color:rgba(255,255,244,
 .gk-card-link{ color:inherit; text-decoration:none; }
 .gk-card-link:hover{ text-decoration:underline; text-underline-offset:3px; }
 .gkr-media, .gks-media{ cursor:pointer; }
+
+/* ---- One gap between sections, not two. Every section has --gk-sec (96/56px) above and below. Where two
+   sections share the cream page background there is no visible edge between them, so both paddings read as
+   one blank area of 192/112px. The upper section drops its bottom padding; the lower one keeps its top
+   padding, so links to #faq, #rv and #our-gardens still stop with room above the heading.
+   Sections that meet a green or photo band keep both paddings. ---- */
+body:not(.plp-page):not(.pdp-page) section.story,
+body:not(.plp-page):not(.pdp-page) section.voices,
+body:not(.plp-page):not(.pdp-page) section.insta-section{padding-bottom:0 !important;}
+/* the green certifications band sits directly on the section above it (it added 40px more) */
+/* Preparation: same heading-to-content gap as every other section (was 8px) */
+
+/* Newsletter box: a card with the same space below it as above, instead of sitting flush on the footer.
+   On phones it gets side margins too, so the rounded corners do not touch the screen edge. */
+html body section.gk-subscribe{padding-bottom:var(--gk-sec);}
+html body .gk-subscribe .gk-subscribe__inner{border-radius:28px;}
+@media (max-width:767px){
+  html body section.gk-subscribe{padding-left:16px;padding-right:16px;}
+  html body .gk-subscribe .gk-subscribe__inner{border-radius:24px;}
+}
