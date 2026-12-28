@@ -10821,3 +10821,23 @@ html body.pdp-page .pdp .pdp-extras .pdp-group__img img{height:96px !important;m
 .gk-card-link{ color:inherit; text-decoration:none; }
 .gk-card-link:hover{ text-decoration:underline; text-underline-offset:3px; }
 .gkr-media, .gks-media{ cursor:pointer; }
+
+/* ---- One gap between sections, not two. Every section has --gk-sec (96/56px) above and below. Where two
+   sections share the cream page background there is no visible edge between them, so both paddings read as
+   one blank area of 192/112px. The upper section drops its bottom padding; the lower one keeps its top
+   padding, so links to #faq, #rv and #our-gardens still stop with room above the heading.
+   Sections that meet a green or photo band keep both paddings. ---- */
+body:not(.plp-page):not(.pdp-page) section.story,
+body:not(.plp-page):not(.pdp-page) section.voices,
+body:not(.plp-page):not(.pdp-page) section.insta-section,
+html body.plp-page section.product-listing,
+html body.pdp-page main.pdp,
+html body.pdp-page section.pdp-pairings,
+html body.pdp-page section.pdp-good,
+html body.pdp-page section.rv.rv--compact,
+html body.pdp-page section.pdp-faq.pdp-faq--split,
+html body.pdp-page section.product-listing.pdp-related{padding-bottom:0 !important;}
+/* the green certifications band sits directly on the section above it (it added 40px more) */
+html body.pdp-page section.pdp-certs{margin-top:0;}
+/* Preparation: same heading-to-content gap as every other section (was 8px) */
+html body.pdp-page .pdp-prep .pdp-prep__title{margin-bottom:var(--gk-head-gap) !important;}
