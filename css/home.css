@@ -6357,6 +6357,7 @@ html body .site-footer .footer-bottom .footer-disclaimer{color:rgba(255,255,244,
 /* one divider above the tabs, not two */
 /* labels: sentence case, quieter (uppercase small labels everywhere made the column feel like a form) */
 /* format: compact chips, savings shown once (in the price line), not under every chip */
+/* each chip is as wide as its text and moves to the next line when the row is full, so long labels never spill out */
 /* purchase option: two plain radio lines, no cards, no repeated prices */
 /* buy more, save more: one line of small text chips */
 /* pincode: an inline field, not another card */
