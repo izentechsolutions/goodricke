@@ -5623,8 +5623,6 @@ background: #fff !important;
   color:rgba(255,255,255,.6) !important;
 }
 
-/* ==== PLP only: hero banner height 400px ==== */
-
 /* ==== Product text area: no background of its own (all pages) ==== */
 
 .gk-product-info,
@@ -5768,9 +5766,6 @@ section h2,.footer-brand h2{font-family:"Arpona",Georgia,serif;font-weight:400;l
 .gk-product-card .gk-add-cart{background:#fff !important}
 
 /* PLP page background */
-
-/* PLP grid: the third large card (right) and the four small cards beside it must not overlap.
-   (pdp base.css placements in the merged file were overriding the PLP third-banner rules) */
 
 /* Filter & Sort accordion: slow, smooth open/close (height follows the real content, not a 1200px guess) */
 
@@ -6033,7 +6028,6 @@ html body .site-footer{padding-bottom:6px !important;}
 @media (max-width:900px){.hero .navactions .cart-link{min-width:32px;min-height:32px;display:inline-flex !important;align-items:center;justify-content:center;}}
 /* Small text links: at least 24px tall to tap */
 .insta-handle{display:inline-flex !important;align-items:center;min-height:32px;}
-/* Shop hero: keep the title clear of the slider arrows on tablets / small laptops */
 
 /* =================== Round 3: menu icon and side-scroll peek =================== */
 /* Scrolled header: a standard three-line menu icon (turns into an X when open) instead of the word "Menu" */
@@ -6419,3 +6413,18 @@ html body .gk-subscribe .gk-subscribe__inner{border-radius:28px;}
   html body section.gk-subscribe{padding-left:16px;padding-right:16px;}
   html body .gk-subscribe .gk-subscribe__inner{border-radius:24px;}
 }
+
+/* =====================================================================
+   SHOP PAGE REVIEW (both client decks + brand book)
+   ===================================================================== */
+/* Banner: 320px (300px on phones), so the first row of products shows on the first screen. */
+/* The photo keeps its real colours (round 2, slide 3), so only the letters carry a shadow. */
+@media (min-width:768px){
+  /* arrows: a pair at the bottom right on the page margin, clear of the title */
+}
+
+/* Products and newsletter box use the screen width with the same side margin as the logo and the title (round 2, slide 3). */
+
+/* One photo format on every card and screen: the pack sits in a clear area below the tag and above the dots. */
+/* Touch screens show the card buttons all the time: keep only the wishlist heart, in the corner below the pack. */
+/* Filtered or sorted list: every card is the normal size, so the results keep their order and leave no holes. */

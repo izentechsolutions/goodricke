@@ -123,6 +123,9 @@ try { (function(){
         if(availability.length){var inStock=text.indexOf('out of stock')===-1;ok=ok&&availability.some(function(v){return v==='in-stock'?inStock:!inStock})}
         card.style.display=ok?'':'none'; card.classList.toggle('gk-filter-hide',!ok); /* class: the grid's card rule uses !important, so the inline style alone was ignored */
       });
+      var sort=(drawer.querySelector('input[name="gkSort"]:checked')||{}).value;
+      var refined=['az','za','low','high'].indexOf(sort)>-1||cards.some(function(c){return c.classList.contains('gk-filter-hide')});
+      var grid=document.querySelector('section.product-listing .product-grid');if(grid)grid.classList.toggle('is-refined',refined); /* large cards become normal size, so results leave no holes */
       var count=document.querySelector('.product-listing .product-count');
       if(count){var visible=cards.filter(function(c){return c.style.display!=='none'}).length;count.textContent=visible+' Products'}
     }
@@ -143,7 +146,7 @@ try { (function(){
     clear.addEventListener('click',function(){
       drawer.querySelectorAll('input[type="checkbox"]').forEach(function(i){i.checked=false});
       var newest=drawer.querySelector('input[name="gkSort"][value="new"]');if(newest)newest.checked=true;
-      var grid=document.querySelector('section.product-listing .product-grid');if(grid)Array.from(grid.querySelectorAll(':scope > .product-item')).forEach(function(c){c.style.display='';c.classList.remove('gk-filter-hide')});
+      var grid=document.querySelector('section.product-listing .product-grid');if(grid)grid.classList.remove('is-refined');if(grid)Array.from(grid.querySelectorAll(':scope > .product-item')).forEach(function(c){c.style.display='';c.classList.remove('gk-filter-hide')});
       var count=document.querySelector('.product-listing .product-count');if(count&&grid)count.textContent=grid.querySelectorAll(':scope > .product-item').length+' Products';
     });
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('is-open'))closeDrawer()});
