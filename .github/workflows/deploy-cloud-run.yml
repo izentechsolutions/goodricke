@@ -41,3 +41,12 @@ jobs:
             --min-instances 0 \
             --max-instances 3 \
             --project "${{ secrets.GCP_PROJECT_ID }}"
+
+      # Traffic was pinned to an old revision, so new deploys served 0% of visitors.
+      - name: Send all traffic to the new revision
+        run: |
+          gcloud run services update-traffic "$SERVICE_NAME" \
+            --to-latest \
+            --region "$REGION" \
+            --platform managed \
+            --project "${{ secrets.GCP_PROJECT_ID }}"
