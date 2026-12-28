@@ -5646,8 +5646,10 @@ html body.pdp-page .pdp-tabs__panel{min-height:96px;}
 html body.pdp-page .pdp-info .pdp-weight__label{text-transform:none !important;font-size:14px !important;color:var(--gk-dark) !important;margin-bottom:10px !important;}
 /* format: compact chips, savings shown once (in the price line), not under every chip */
 html body.pdp-page .pdp-format .pdp-weight__save{display:none !important;}
-html body.pdp-page .pdp-format .pdp-weight__row{grid-template-columns:repeat(auto-fit,minmax(110px,1fr)) !important;gap:8px !important;}
-html body.pdp-page .pdp-format .pdp-weight__opt{min-height:48px !important;flex-direction:row !important;gap:6px !important;border-radius:999px !important;padding:0 14px !important;}
+/* each chip is as wide as its text and moves to the next line when the row is full, so long labels never spill out */
+html body.pdp-page .pdp-format .pdp-weight__row{display:flex !important;flex-wrap:wrap !important;gap:8px !important;}
+html body.pdp-page .pdp-format .pdp-weight__item{flex:0 0 auto !important;}
+html body.pdp-page .pdp-format .pdp-weight__opt{min-height:48px !important;flex-direction:row !important;gap:6px !important;border-radius:999px !important;padding:0 12px !important;}
 html body.pdp-page .pdp-format .pdp-weight__opt span::before{content:"\00b7\00a0";}
 /* purchase option: two plain radio lines, no cards, no repeated prices */
 html body.pdp-page .pdp-plan{gap:0 !important;margin-top:24px !important;}
