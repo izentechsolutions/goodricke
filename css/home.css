@@ -4200,7 +4200,7 @@ margin:0 auto 28px !important;
 .hsearch__empty{padding:14px 10px;font-size:14px;color:#205007}
 .hsearch__item{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:400 14px/1.2 "Inter","Segoe UI",system-ui,sans-serif;text-align:left;cursor:pointer}
 .hsearch__item:hover,.hsearch__item:focus-visible{background:#FFFFF4;outline:0}
-.hsearch__item img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#f6f6f6}
+.hsearch__item img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#F4F6E8}
 .hsearch__item span{flex:1}
 .hsearch__item em{font-style:normal;color:#205007;font-weight:400}
 .hsearch__chip{margin:4px 6px 6px 0;padding:7px 14px;border:1px solid rgba(4,44,5,.25);border-radius:999px;background:#fff;color:#042C05;font:400 13px "Inter",system-ui,sans-serif;cursor:pointer}
@@ -4397,10 +4397,6 @@ body.gk-filter-lock{overflow:hidden!important}
 
 /* ==== Large product card ==== */
 /* Large cards use the exact same product-card design; only their grid footprint is larger. */
-
-
-/* ==== Third banner ==== */
-/* Third featured banner: keep the existing layout and place this next large tile on the RIGHT. */
 
 
 /* ==== Product grid: mobile ==== */
@@ -5499,25 +5495,6 @@ background: #fff !important;
 
 /* Editorial banners */
 
-/* =========================================================
-   EXACT DESKTOP POSITIONS
-
-   Row 1: Product 1 | Product 2 | BIG BANNER | BIG BANNER
-   Row 2: Product 3 | Product 4 | BIG BANNER | BIG BANNER
-
-   Row 3: Product 5 | Product 6 | Product 7 | Product 8
-   Row 4: Product 9 | Product 10| Product 11| Product 12
-
-   Row 5: BIG LEFT BANNER | BIG LEFT BANNER | Product 11 | Product 12
-   Row 6: BIG LEFT BANNER | BIG LEFT BANNER | Product 13 | Product 14
-========================================================= */
-
-/* Second banner: large banner on the LEFT */
-
-/* Products immediately after the second banner */
-
-/* Third banner continues the left-side editorial treatment */
-
 /* Tablet */
 
 /* Mobile */
@@ -5759,8 +5736,8 @@ background: #fff !important;
 section h2,.footer-brand h2{font-family:"Arpona",Georgia,serif;font-weight:400;letter-spacing:0}
 
 /* home bestseller cards: same look as the PLP / PDP product cards */
-.gk-product-card.gks-card{background-color:#f6f6f6 !important}
-.gk-product-card .gk-product-media{background-color:#f6f6f6 !important}
+.gk-product-card.gks-card{background-color:#F4F6E8 !important}
+.gk-product-card .gk-product-media{background-color:#F4F6E8 !important}
 .gk-product-card .sale-badge{background:#A35917 !important}
 .gk-product-card .old-price{color:rgba(4,44,5,.55) !important;font-size:12.96px !important}
 .gk-product-card .gk-add-cart{background:#fff !important}
@@ -6431,3 +6408,5 @@ html body .gk-subscribe .gk-subscribe__inner{border-radius:28px;}
 /* One photo format on every card and screen: the pack sits in a clear area below the tag and above the dots. */
 /* Touch screens show the card buttons all the time: keep only the wishlist heart, in the corner below the pack. */
 /* Filtered or sorted list: every card is the normal size, so the results keep their order and leave no holes. */
+/* Load More: products after the first batch wait behind the button (js/plp.js). Without JS all of them show. */
+/* Card background #F4F6E8 (all pages) = 5% Goodricke Green on Morning Mist; it replaced a grey outside the brand palette. */

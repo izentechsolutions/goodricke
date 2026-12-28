@@ -1831,7 +1831,7 @@ section.product-listing .product-item > .product-image{
   padding:24px !important;
   overflow:hidden !important;
   border-radius:20px !important;
-  background:#f6f6f6 !important;
+  background:#F4F6E8 !important;
   text-decoration:none !important;
   isolation:isolate !important;
 }
@@ -2200,7 +2200,7 @@ section.product-listing .product-item :focus-visible{
 .hsearch__empty{padding:14px 10px;font-size:14px;color:#205007}
 .hsearch__item{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:400 14px/1.2 "Inter","Segoe UI",system-ui,sans-serif;text-align:left;cursor:pointer}
 .hsearch__item:hover,.hsearch__item:focus-visible{background:#FFFFF4;outline:0}
-.hsearch__item img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#f6f6f6}
+.hsearch__item img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#F4F6E8}
 .hsearch__item span{flex:1}
 .hsearch__item em{font-style:normal;color:#205007;font-weight:400}
 .hsearch__chip{margin:4px 6px 6px 0;padding:7px 14px;border:1px solid rgba(4,44,5,.25);border-radius:999px;background:#fff;color:#042C05;font:400 13px "Inter",system-ui,sans-serif;cursor:pointer}
@@ -2273,7 +2273,7 @@ section.product-listing .product-item .size-option{
   transition:color .3s ease .2s,border-color .3s ease .2s !important;
 }
 section.product-listing .product-grid > .product-item:hover > .product-image{
-  background:#f6f6f6 !important;
+  background:#F4F6E8 !important;
 }
 section.product-listing .product-grid > .product-item:hover > .product-image::after{
   background:none !important;
@@ -2549,11 +2549,6 @@ section.product-listing .product-grid > .product-item.product-item--large-left-2
   flex:0 0 auto !important;
 }
 
-section.product-listing .product-grid > .product-item.product-item--large:nth-child(3){
-  grid-column:3 / 5 !important;
-  grid-row:1 / 3 !important;
-}
-
 @media (max-width:700px){
   section.product-listing .product-grid > .product-item.product-item--large,
   section.product-listing .product-grid > .product-item.product-item--large-left-1,
@@ -2565,30 +2560,6 @@ section.product-listing .product-grid > .product-item.product-item--large:nth-ch
   section.product-listing .product-grid > .product-item.product-item--large-left-1 .product-image,
   section.product-listing .product-grid > .product-item.product-item--large-left-2 .product-image{
     aspect-ratio:.86 / 1 !important;
-  }
-}
-
-
-/* ==== Third banner ==== */
-/* Third featured banner: keep the existing layout and place this next large tile on the RIGHT. */
-@media (min-width: 1001px) {
-  section.product-listing .product-grid > .product-item.product-item--large-left-2 {
-    grid-column: 3 / 5 !important;
-    grid-row: 6 / 8 !important;
-  }
-  section.product-listing .product-grid > .product-item:nth-child(16) { grid-column: 1 !important; grid-row: 6 !important; }
-  section.product-listing .product-grid > .product-item:nth-child(17) { grid-column: 2 !important; grid-row: 6 !important; }
-  section.product-listing .product-grid > .product-item:nth-child(18) { grid-column: 1 !important; grid-row: 7 !important; }
-  section.product-listing .product-grid > .product-item:nth-child(19) { grid-column: 2 !important; grid-row: 7 !important; }
-}
-@media (max-width: 1000px) {
-  section.product-listing .product-grid > .product-item.product-item--large-left-2,
-  section.product-listing .product-grid > .product-item:nth-child(16),
-  section.product-listing .product-grid > .product-item:nth-child(17),
-  section.product-listing .product-grid > .product-item:nth-child(18),
-  section.product-listing .product-grid > .product-item:nth-child(19) {
-    grid-column: auto !important;
-    grid-row: auto !important;
   }
 }
 
@@ -4106,74 +4077,6 @@ section.product-listing .product-price {
 
 /* Editorial banners */
 
-/* =========================================================
-   EXACT DESKTOP POSITIONS
-
-   Row 1: Product 1 | Product 2 | BIG BANNER | BIG BANNER
-   Row 2: Product 3 | Product 4 | BIG BANNER | BIG BANNER
-
-   Row 3: Product 5 | Product 6 | Product 7 | Product 8
-   Row 4: Product 9 | Product 10| Product 11| Product 12
-
-   Row 5: BIG LEFT BANNER | BIG LEFT BANNER | Product 11 | Product 12
-   Row 6: BIG LEFT BANNER | BIG LEFT BANNER | Product 13 | Product 14
-========================================================= */
-
-section.product-listing .product-grid > .product-item:nth-child(1) {
-  grid-column: 1 !important; grid-row: 1 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(2) {
-  grid-column: 2 !important; grid-row: 1 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(4) {
-  grid-column: 1 !important; grid-row: 2 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(5) {
-  grid-column: 2 !important; grid-row: 2 !important;
-}
-
-/* Second banner: large banner on the LEFT */
-section.product-listing .product-grid > .product-item:nth-child(6) {
-  grid-column: 3 !important; grid-row: 3 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(7) {
-  grid-column: 4 !important; grid-row: 3 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(9) {
-  grid-column: 3 !important; grid-row: 4 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(10) {
-  grid-column: 4 !important; grid-row: 4 !important;
-}
-
-/* Products immediately after the second banner */
-section.product-listing .product-grid > .product-item:nth-child(11) {
-  grid-column: 1 !important; grid-row: 5 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(12) {
-  grid-column: 2 !important; grid-row: 5 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(13) {
-  grid-column: 3 !important; grid-row: 5 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(14) {
-  grid-column: 4 !important; grid-row: 5 !important;
-}
-
-/* Third banner continues the left-side editorial treatment */
-section.product-listing .product-grid > .product-item:nth-child(16) {
-  grid-column: 3 !important; grid-row: 6 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(17) {
-  grid-column: 4 !important; grid-row: 6 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(18) {
-  grid-column: 3 !important; grid-row: 7 !important;
-}
-section.product-listing .product-grid > .product-item:nth-child(19) {
-  grid-column: 4 !important; grid-row: 7 !important;
-}
-
 section.product-listing .product-load-more {
   display: flex !important;
   justify-content: center !important;
@@ -4305,7 +4208,7 @@ section.product-listing .product-cut-price{color:rgba(4,44,5,.55) !important;tex
 /* Match the product listing cards to the homepage product-card proportions/styles.
    Visual sizing only — existing HTML, content and interactions remain unchanged. */
 section.product-listing .product-grid > .product-item{
-  background:#f6f6f6 !important;
+  background:#F4F6E8 !important;
   border-radius:18px !important;
   padding:14px 14px 22px !important;
   text-align:left !important;
@@ -4350,7 +4253,7 @@ section.product-listing .product-action svg{
 
 section.product-listing .product-item .product-details{
   padding:0 !important;
-  background:#f6f6f6 !important;
+  background:#F4F6E8 !important;
   text-align:left !important;
 }
 
@@ -5361,3 +5264,7 @@ html body.plp-page section.product-listing .product-grid.is-refined > .product-i
 html body.plp-page section.product-listing .product-grid.is-refined > .product-item.product-item--large > .product-image{aspect-ratio:1 / 1 !important;flex:0 0 auto !important;}
 html body.plp-page section.product-listing .product-grid.is-refined > .product-item.product-item--large > .product-image > img{width:100% !important;height:100% !important;}
 @media (max-width:767px){html body.plp-page section.product-listing .product-grid.is-refined > .product-item.product-item--large > .product-image{aspect-ratio:4 / 5 !important;}}
+/* Load More: products after the first batch wait behind the button (js/plp.js). Without JS all of them show. */
+html body.plp-page section.product-listing .product-grid:not(.is-refined) > .product-item.gk-more-hide.gk-more-hide{display:none !important;}
+html body.plp-page section.product-listing .product-load-more[hidden]{display:none !important;}
+/* Card background #F4F6E8 (all pages) = 5% Goodricke Green on Morning Mist; it replaced a grey outside the brand palette. */
