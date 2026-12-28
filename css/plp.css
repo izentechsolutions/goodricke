@@ -5322,3 +5322,12 @@ html body .site-footer .footer-bottom .footer-disclaimer{color:rgba(255,255,244,
 html body.plp-page section.product-listing{padding-bottom:0 !important;}
 /* the green certifications band sits directly on the section above it (it added 40px more) */
 /* Preparation: same heading-to-content gap as every other section (was 8px) */
+
+/* Newsletter box: a card with the same space below it as above, instead of sitting flush on the footer.
+   On phones it gets side margins too, so the rounded corners do not touch the screen edge. */
+html body section.gk-subscribe{padding-bottom:var(--gk-sec);}
+html body .gk-subscribe .gk-subscribe__inner{border-radius:28px;}
+@media (max-width:767px){
+  html body section.gk-subscribe{padding-left:16px;padding-right:16px;}
+  html body .gk-subscribe .gk-subscribe__inner{border-radius:24px;}
+}
