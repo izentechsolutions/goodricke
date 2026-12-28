@@ -42,10 +42,8 @@ try { (function(){
         quickView.addEventListener('click', function(e){
           e.preventDefault();
           e.stopPropagation();
-          card.classList.add('quick-view-active');
-          window.setTimeout(function(){
-            card.classList.remove('quick-view-active');
-          }, 420);
+          var link = card.querySelector('.product-details h2 a');
+          if (link) window.location.href = link.href;
         });
       }
 
@@ -129,7 +127,10 @@ try { (function(){
       var count=document.querySelector('.product-listing .product-count');
       if(count){var visible=cards.filter(function(c){return c.style.display!=='none'}).length;count.textContent=visible+' Products'}
     }
+    var original=Array.from(document.querySelectorAll('section.product-listing .product-grid > .product-item'));
+    function restoreOrder(){var grid=document.querySelector('section.product-listing .product-grid');if(grid)original.forEach(function(c){grid.appendChild(c)})}
     function sortProducts(){
+      restoreOrder(); /* so leaving a price or name sort brings the shop order back */
       var grid=document.querySelector('section.product-listing .product-grid');if(!grid)return;
       var cards=Array.from(grid.querySelectorAll(':scope > .product-item'));
       var value=(drawer.querySelector('input[name="gkSort"]:checked')||{}).value||'featured';
@@ -144,6 +145,7 @@ try { (function(){
     }
     apply.addEventListener('click',function(){sortProducts();applyFilters();closeDrawer()});
     clear.addEventListener('click',function(){
+      restoreOrder();
       drawer.querySelectorAll('input[type="checkbox"]').forEach(function(i){i.checked=false});
       var newest=drawer.querySelector('input[name="gkSort"][value="new"]');if(newest)newest.checked=true;
       var grid=document.querySelector('section.product-listing .product-grid');if(grid)grid.classList.remove('is-refined');if(grid)Array.from(grid.querySelectorAll(':scope > .product-item')).forEach(function(c){c.style.display='';c.classList.remove('gk-filter-hide')});
@@ -157,6 +159,49 @@ try { (function(){
 
 })(); } catch (e) { console.error("Filter and sort", e); }
 
+
+// ==== Load More ====
+/* Shows a first batch of 12 to 18 products sold in the shopper's country, whichever number ends on a full row at this
+   screen width, then the rest on click. A filtered or sorted list always shows every match, so the button is hidden there. */
+try { (function(){
+  var grid=document.querySelector('section.product-listing .product-grid');
+  var wrap=document.querySelector('.product-load-more');
+  var btn=wrap&&wrap.querySelector('button');
+  if(!grid||!btn) return;
+  var open=false;
+  function show(cards,n){cards.forEach(function(c,i){c.classList.toggle('gk-more-hide',i>=n)})}
+  function fullRows(cards,n){
+    show(cards,n);
+    var st=getComputedStyle(grid),cols=st.gridTemplateColumns.split(' ').length,rows=st.gridTemplateRows.split(' ').length,cells=0;
+    cards.slice(0,n).forEach(function(c){cells+=!c.classList.contains('product-item--large')?1:cols>2?4:2});
+    return cells===cols*rows;
+  }
+  function update(){
+    var refined=grid.classList.contains('is-refined');
+    var sold=[].filter.call(grid.querySelectorAll(':scope > .product-item'),function(c){return !c.classList.contains('gk-not-sold')});
+    var all=open||refined||sold.length<=18,n=14;
+    if(all) show(sold,sold.length);
+    else{
+      for(var i=12;i<=18;i++) if(fullRows(sold,i)){n=i;break}
+      show(sold,n);
+    }
+    wrap.hidden=all;
+  }
+  btn.addEventListener('click',function(){
+    var first=grid.querySelector('.gk-more-hide:not(.gk-not-sold)');
+    open=true;update();
+    var link=first&&first.querySelector('.product-image');
+    if(link) link.focus({preventScroll:true}); /* keyboard users continue at the first new product */
+  });
+  var width=innerWidth,wait=0;
+  addEventListener('resize',function(){
+    if(innerWidth===width) return; /* phones fire resize when the address bar hides */
+    width=innerWidth;clearTimeout(wait);wait=setTimeout(update,150);
+  });
+  document.addEventListener('gk-market-change',update);
+  new MutationObserver(update).observe(grid,{attributes:true,attributeFilter:['class']});
+  update();
+})(); } catch (e) { console.error("Load More", e); }
 
 // ==== Shop hero slider ====
 try { (function(){

@@ -31,5 +31,7 @@ Styles: "SHOP PAGE REVIEW" at the end of `src/style.css`.
 - One gap between cards (16px, 8px on phones) and one photo format: the pack sits below the tag and above the dots.
 - The three big cards stay (round 2, slide 7) but show three different teas with sharp photos, and names and prices taken from the home page.
 - `pack-*.webp` are trimmed copies of existing photos; the cut-off neighbouring packs are gone.
-- Phones: the wishlist heart sits below the pack, and the quick view button, which does nothing yet, is hidden.
+- Phones: the wishlist heart sits below the pack, and the view button is hidden (the whole card already links to the product).
 - A filtered or sorted list shows every card at normal size, so results keep their order and leave no holes.
+- Load More: 12 to 18 products show first (whichever number ends on a full row), then the rest. The view button opens the product page.
+- Card background on all pages is now #F4F6E8 (5% Goodricke Green on Morning Mist) instead of a grey outside the brand palette.
