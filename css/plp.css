@@ -1584,7 +1584,7 @@ margin:0 auto 28px !important;
 .gk-cursor{ width:12px; height:12px; margin:-6px 0 0 -6px; }
 .gk-cursor i{ display:block; width:100%; height:100%; border-radius:50%; background:#fffff4; box-shadow:0 0 0 1px rgba(4,44,5,.85), 0 2px 8px rgba(0,0,0,.25); transition:transform .35s cubic-bezier(.22,1,.36,1); }
 .gk-cursor.is-on, .gk-cursor-label.is-on{ opacity:1; }
-.gk-cursor.is-link i{ transform:scale(3); background:rgba(255,255,244,.85); }
+.gk-cursor.is-link i{ transform:scale(3); background:transparent; box-shadow:0 0 0 .7px rgba(4,44,5,.85), inset 0 0 0 .7px #fffff4; }
 .gk-cursor.is-down i{ transform:scale(.7); }
 .gk-cursor.has-label{ opacity:0; }
 .gk-cursor-label{
@@ -5310,3 +5310,5 @@ html body .site-footer .footer-bottom .footer-disclaimer{color:rgba(255,255,244,
 /* ==========================================================================
    PRODUCT PAGE: FBT + EXPLORE THE RANGE BELOW THE PRODUCT (person's decision 2026-12-10)
    ========================================================================== */
+
+/* Home product names link to the product page; they keep the heading look. */

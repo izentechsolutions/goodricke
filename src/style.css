@@ -4243,7 +4243,7 @@ margin:0 auto 12px !important;
 .gk-cursor{ width:12px; height:12px; margin:-6px 0 0 -6px; }
 .gk-cursor i{ display:block; width:100%; height:100%; border-radius:50%; background:#fffff4; box-shadow:0 0 0 1px rgba(4,44,5,.85), 0 2px 8px rgba(0,0,0,.25); transition:transform .35s cubic-bezier(.22,1,.36,1); }
 .gk-cursor.is-on, .gk-cursor-label.is-on{ opacity:1; }
-.gk-cursor.is-link i{ transform:scale(3); background:rgba(255,255,244,.85); }
+.gk-cursor.is-link i{ transform:scale(3); background:transparent; box-shadow:0 0 0 .7px rgba(4,44,5,.85), inset 0 0 0 .7px #fffff4; }
 .gk-cursor.is-down i{ transform:scale(.7); }
 .gk-cursor.has-label{ opacity:0; }
 .gk-cursor-label{
@@ -10816,3 +10816,8 @@ html body.pdp-page .pdp-extras .pdp-fbt__add:hover{background:#042C05;}
 html body.pdp-page .pdp-extras .pdp-group__img{overflow:hidden;}
 html body.pdp-page .pdp .pdp-extras .pdp-group__img img{height:96px !important;max-height:96px !important;width:auto !important;}
 @media (max-width:599px){ html body.pdp-page .pdp .pdp-extras .pdp-group__img img{height:74px !important;max-height:74px !important;} html body.pdp-page .pdp-extras .pdp-group__img{height:74px;} }
+
+/* Home product names link to the product page; they keep the heading look. */
+.gk-card-link{ color:inherit; text-decoration:none; }
+.gk-card-link:hover{ text-decoration:underline; text-underline-offset:3px; }
+.gkr-media, .gks-media{ cursor:pointer; }

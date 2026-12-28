@@ -460,7 +460,7 @@ try { (function(){
       var closing = current;
       current = null;
       setTimeout(function () { if (closing) closing.hidden = true; }, 420);
-    }, 180);
+    }, 400);
   }
 
   triggers.forEach(function (t) {
