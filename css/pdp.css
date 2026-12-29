@@ -5627,7 +5627,7 @@ html body.pdp-page #pdpFbtMrp,html body.pdp-page #pdpFbtMrp .gk-money{color:rgba
 @media (min-width:992px){
   html body.pdp-page .pdp__grid > .pdp-gallery{position:sticky !important;top:96px;align-self:flex-start;}
 }
-html body.pdp-page .pdp-gallery{position:relative;}
+html body.pdp-page .pdp-gallery{position:relative;top:auto;} /* top:auto: the sticky offset pushed the photo 96px below the name on tablets */
 html body.pdp-page .pdp-gallery__dots{display:flex !important;justify-content:flex-start !important;gap:10px !important;margin-top:14px !important;}
 html body.pdp-page .pdp-gallery__dot{width:72px !important;height:72px !important;padding:6px !important;border-radius:14px !important;border:1px solid var(--gk-line) !important;background:var(--gk-tint) !important;overflow:hidden;cursor:pointer;transition:border-color .2s ease;}
 html body.pdp-page .pdp-gallery__dot[aria-current="true"]{width:72px !important;border:1.5px solid var(--gk-green) !important;background:var(--gk-tint) !important;transform:none !important;}
@@ -5753,3 +5753,15 @@ html body .gk-subscribe .gk-subscribe__inner{border-radius:28px;}
 /* Filtered or sorted list: every card is the normal size, so the results keep their order and leave no holes. */
 /* Load More: products after the first batch wait behind the button (js/plp.js). Without JS all of them show. */
 /* Card background #F4F6E8 (all pages) = 5% Goodricke Green on Morning Mist; it replaced a grey outside the brand palette. */
+
+/* Product page on phones: one 16px side margin from the photo down to the related teas (was 28px, then 12px). */
+@media (max-width:575.98px){
+  html body.pdp-page main.pdp{padding-left:4px !important;padding-right:4px !important;} /* + 12px from .pdp__inner */
+  html body.pdp-page main.pdp ~ section:not(.gk-subscribe) > .container{padding-left:16px !important;padding-right:16px !important;}
+}
+/* Smallest phones: the "Add to bag" icon and text fit inside the button. */
+@media (max-width:350px){
+  html body.pdp-page .pdp-actions .pdp-cta{gap:8px;padding-left:8px !important;padding-right:8px !important;font-size:13px !important;}
+  html body.pdp-page .pdp-actions .pdp-cta svg{width:18px;height:18px;}
+}
+/* Home garden cards: equal widths from the start, so they do not change size when their photos load. */

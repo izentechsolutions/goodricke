@@ -5172,7 +5172,7 @@ html body .site-footer .footer-bottom .footer-disclaimer{color:rgba(255,255,244,
    column under the photo and repeated prices and savings in brown. Same blocks, same order;
    calmer presentation, closer to the client's DAVIDsTEA reference: one quiet line per choice.
    ===================================================================== */
-/* photo column stays in view while the details scroll; thumbnails instead of dots */
+/* photo column stays in view while the details scroll; thumbnails instead of dots */ /* top:auto: the sticky offset pushed the photo 96px below the name on tablets */
 /* wishlist heart sits on the photo, not alone under it */
 /* one divider above the tabs, not two */
 /* labels: sentence case, quieter (uppercase small labels everywhere made the column feel like a form) */
@@ -5269,3 +5269,9 @@ html body.plp-page section.product-listing .product-grid.is-refined > .product-i
 html body.plp-page section.product-listing .product-grid:not(.is-refined) > .product-item.gk-more-hide.gk-more-hide{display:none !important;}
 html body.plp-page section.product-listing .product-load-more[hidden]{display:none !important;}
 /* Card background #F4F6E8 (all pages) = 5% Goodricke Green on Morning Mist; it replaced a grey outside the brand palette. */
+
+/* Product page on phones: one 16px side margin from the photo down to the related teas (was 28px, then 12px). */
+@media (max-width:575.98px){ /* + 12px from .pdp__inner */
+}
+/* Smallest phones: the "Add to bag" icon and text fit inside the button. */
+/* Home garden cards: equal widths from the start, so they do not change size when their photos load. */
